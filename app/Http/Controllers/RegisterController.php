@@ -6,6 +6,7 @@ use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Notifications\LeaveStatusNotification;
 use App\Services\InvoiceSummary;
 use App\Services\OrderPlanner;
 use App\Services\RegisterExport;
@@ -16,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -279,6 +281,33 @@ class RegisterController extends Controller
             };
             $verb = $delete ? 'deleted' : ($e ? 'updated' : ($leave ? 'submitted' : 'added'));
             $label = $leave ? ($d['ref'] ?? $e->ref) : ($d['title'] ?? $e->title);
+
+            if ($leave && ! $e && ! $delete) {
+                try {
+                    $ownerUser = User::query()->find($owner);
+                    $approvers = User::query()->whereIn('role', ['HR', 'Admin'])->where('id', '!=', $owner)->get();
+                    $recipients = $ownerUser ? $approvers->push($ownerUser)->unique('id') : $approvers;
+                    if ($recipients->isNotEmpty()) {
+                        $detailsArr = json_decode($d['details'], true) ?: [];
+                        Notification::send($recipients, new LeaveStatusNotification(
+                            event: 'submitted',
+                            ref: (string) $d['ref'],
+                            employeeName: (string) ($ownerUser?->name ?? $u->name),
+                            leaveType: (string) $d['title'],
+                            fromDate: (string) $d['day'],
+                            toDate: (string) $d['until'],
+                            days: (int) $d['qty'],
+                            status: 'Pending',
+                            actorName: (string) $u->name,
+                            handoverTo: $detailsArr['handover_to'] ?? null,
+                            notes: $d['notes'] ?? null,
+                            entryId: (int) $id,
+                        ));
+                    }
+                } catch (\Throwable $ex) {
+                    report($ex);
+                }
+            }
 
             return redirect('/?area='.urlencode($area))->with('ok', $subject.' '.$verb.' - '.$label.($automatic && ! $leave ? ' ('.$d['ref'].')' : ''));
         }, attempts: 5);

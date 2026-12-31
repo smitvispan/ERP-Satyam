@@ -24,6 +24,7 @@ use App\Http\Controllers\StockOutController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TeamController;
 use App\Models\User;
+use App\Notifications\LeaveStatusNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -84,6 +85,31 @@ Route::middleware('auth')->group(function () {
         return DB::transaction(function () use ($e, $r, $u) {
             abort_unless(DB::table('entries')->where('id', $e->id)->whereNull('deleted_at')->whereIn('status', ['Open', 'Pending'])->update(['status' => $r->action, 'updated_at' => now()]), 409);
             DB::table('history')->insert(['entry_id' => $e->id, 'user_id' => $u->id, 'action' => $r->action, 'created_at' => now()]);
+
+            if ($e->area === 'Leave') {
+                try {
+                    $ownerUser = User::query()->find($e->owner);
+                    if ($ownerUser) {
+                        $detailsArr = json_decode($e->details ?? '{}', true) ?: [];
+                        $ownerUser->notify(new LeaveStatusNotification(
+                            event: strtolower($r->action),
+                            ref: (string) $e->ref,
+                            employeeName: (string) $ownerUser->name,
+                            leaveType: (string) $e->title,
+                            fromDate: (string) $e->day,
+                            toDate: (string) ($e->until ?? $e->day),
+                            days: (int) $e->qty,
+                            status: (string) $r->action,
+                            actorName: (string) $u->name,
+                            handoverTo: $detailsArr['handover_to'] ?? null,
+                            notes: $e->notes,
+                            entryId: (int) $e->id,
+                        ));
+                    }
+                } catch (Throwable $ex) {
+                    report($ex);
+                }
+            }
 
             return back()->with('ok', ($e->area === 'Leave' ? 'Leave request' : 'Entry').' '.strtolower($r->action).' - '.$e->ref);
         });
