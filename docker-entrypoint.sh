@@ -5,6 +5,8 @@ PORT="${PORT:-10000}"
 sed -ri "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -ri "s/:80>/:${PORT}>/g" /etc/apache2/sites-available/*.conf
 
+export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
+
 if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
     export DB_DATABASE="/var/www/html/database/database.sqlite"
     export SESSION_DRIVER="${SESSION_DRIVER:-file}"

@@ -15,7 +15,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
+RUN rm -f bootstrap/cache/*.php storage/framework/views/*.php \
+    && composer install --no-dev --optimize-autoloader --no-interaction \
     && cp .env.example .env \
     && php artisan key:generate --force --no-interaction \
     && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs database \
