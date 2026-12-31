@@ -34,6 +34,7 @@ use Illuminate\Validation\Rule;
 
 config(['app.timezone' => 'Asia/Kolkata']);
 date_default_timezone_set('Asia/Kolkata');
+Route::get('/access', fn () => redirect('/'));
 Route::post('/access', function (Request $r) {
     $data = $r->validate(['email' => 'required|email', 'password' => 'required|min:10']);
     $setup = ! User::exists();
@@ -107,6 +108,31 @@ Route::middleware('auth')->group(function () {
                         ));
                     }
                 } catch (Throwable $ex) {
+                    report($ex);
+                }
+            }
+
+            if ($e->area === 'Leave') {
+                try {
+                    $ownerUser = User::query()->find($e->owner);
+                    if ($ownerUser) {
+                        $detailsArr = json_decode($e->details ?? '{}', true) ?: [];
+                        $ownerUser->notify(new LeaveStatusNotification(
+                            event: strtolower($r->action),
+                            ref: (string) $e->ref,
+                            employeeName: (string) $ownerUser->name,
+                            leaveType: (string) $e->title,
+                            fromDate: (string) $e->day,
+                            toDate: (string) ($e->until ?? $e->day),
+                            days: (int) $e->qty,
+                            status: (string) $r->action,
+                            actorName: (string) $u->name,
+                            handoverTo: $detailsArr['handover_to'] ?? null,
+                            notes: $e->notes,
+                            entryId: (int) $e->id,
+                        ));
+                    }
+                } catch (\Throwable $ex) {
                     report($ex);
                 }
             }
