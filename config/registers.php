@@ -12,7 +12,7 @@ return [
     'Foundry' => ['Heat number', 'Grade', 'Furnace', 'Shift', 'Operator'],
     'Machining' => ['Job card', 'Machine', 'Operation', 'Shift', 'Operator'],
     'Quality' => ['Inspection result', 'Batch', 'Inspector', 'Drawing number'],
-    'Dispatch' => ['Part name', 'Customer', 'Invoice number', 'Vehicle', 'Destination'],
+    'Dispatch' => ['Part name', 'Customer', 'Invoice number', 'Vehicle', 'Destination', 'Driver name', 'Driver phone', 'Transporter'],
     'Returns' => ['Part name', 'Customer', 'Invoice number', 'Reason'],
     'Complaints' => ['Subject', 'Customer', 'Batch', 'Assigned to', 'Due date', 'Contingency plan', 'Root cause', 'Corrective action', 'Effectiveness summary'],
     'Maintenance' => ['Asset', 'Fault', 'Technician', 'Due date'],
