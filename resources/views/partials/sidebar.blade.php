@@ -41,6 +41,7 @@ $groups = [
     'Administration' => [
         ['label' => 'Team', 'url' => '/?area=Team', 'icon' => 'Team', 'admin' => true, 'active' => ($area ?? '') === 'Team'],
         ['label' => 'Analytics', 'url' => route('erp.analytics.index'), 'icon' => 'Overview', 'route' => 'erp.analytics.*', 'ops' => true],
+        ['label' => 'Export All (ZIP)', 'url' => '/export?area=Overview&format=zip', 'icon' => 'Receipts', 'ops' => true],
         ['label' => 'Plants & Depts', 'url' => route('erp.plants.index'), 'icon' => 'Foundry', 'route' => ['erp.plants.*', 'erp.departments.*'], 'admin' => true],
         ['label' => 'Roles & Settings', 'url' => route('erp.roles.index'), 'icon' => 'Maintenance', 'route' => ['erp.roles.*', 'erp.settings.*'], 'admin' => true],
         ['label' => 'Audit Logs', 'url' => route('erp.audit.index'), 'icon' => 'Quality', 'route' => 'erp.audit.*', 'admin' => true],
