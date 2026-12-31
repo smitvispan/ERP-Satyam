@@ -88,7 +88,7 @@
             @foreach(array_intersect(['Stock In','Stock Out','Foundry','Dispatch','Quality','Leave'],$menu) as $item)
                 <a href="/?area={{urlencode($item)}}">@include('plant-icon',['icon'=>$item]){{$item}}</a>
             @endforeach
-            <a href="/export?area=Overview&format=csv">@include('plant-icon',['icon'=>'Receipts'])Export CSV</a>
+            <a href="/export?area=Overview&format=excel">@include('plant-icon',['icon'=>'Receipts'])Export Excel</a>
             <a href="/export?area=Overview&format=pdf">@include('plant-icon',['icon'=>'Invoices'])Export PDF</a>
             <a href="/export?area=Overview&format=zip">@include('plant-icon',['icon'=>'Orders'])Export All (ZIP)</a>
             @unless($ops)<a href="/?area=Leave&mode=new">Request leave</a>@endunless

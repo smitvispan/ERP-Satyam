@@ -6,7 +6,7 @@
 <div class="heading">
     <h1>@include('plant-icon',['icon'=>'Overview'])<span><small>Phase 13 &middot; Real Database KPIs</small>Management Analytics<strong>Live production yield, 3-stage stock, rejection %, calibration &amp; complaints</strong></span></h1>
     <div class="actions">
-        <a class="primary" href="/export?area=Overview&format=csv">Export CSV</a>
+        <a class="primary" href="/export?area=Overview&format=excel">Export Excel</a>
         <a class="outline" href="/export?area=Overview&format=pdf">Export PDF</a>
         <a class="outline" href="/export?area=Overview&format=zip">Export All (ZIP)</a>
     </div>

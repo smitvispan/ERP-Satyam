@@ -97,7 +97,7 @@ $topExportParams = http_build_query(array_filter([
     'q' => request('q'),
 ], fn ($v) => $v !== null && $v !== ''));
 @endphp
-<a class="outline" href="/export?{{$topExportParams}}&format=csv">Export CSV</a>
+<a class="outline" href="/export?{{$topExportParams}}&format=excel">Export Excel</a>
 <a class="outline" href="/export?{{$topExportParams}}&format=pdf">Export PDF</a>
 @endif
 @if($u->permits($area,'add'))
@@ -168,7 +168,7 @@ $exportParams = http_build_query(array_filter([
     'q' => request('q'),
 ], fn ($v) => $v !== null && $v !== ''));
 @endphp
-<a class="outline" href="/export?{{$exportParams}}&format=csv" title="Export Excel / CSV">Export CSV</a>
+<a class="outline" href="/export?{{$exportParams}}&format=excel" title="Export Excel">Export Excel</a>
 <a class="outline" href="/export?{{$exportParams}}&format=pdf" title="Export PDF">Export PDF</a>
 @if($home)
 <a class="outline" href="/export?area=Overview&format=zip" title="Export all permitted data as ZIP">Export All (ZIP)</a>

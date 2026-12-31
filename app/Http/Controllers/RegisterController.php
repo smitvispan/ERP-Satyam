@@ -291,7 +291,7 @@ class RegisterController extends Controller
         abort_unless($area === 'Overview' || (isset(config('registers')[$area]) && $u->permits($area)), 403);
 
         $format = $r->query('format', 'csv');
-        abort_unless(in_array($format, ['csv', 'pdf', 'zip'], true), 404);
+        abort_unless(in_array($format, ['csv', 'excel', 'pdf', 'zip'], true), 404);
 
         if ($format === 'zip') {
             $binary = RegisterExport::toZip($u);
@@ -308,6 +308,16 @@ class RegisterController extends Controller
         $search = $r->query('q');
         $rows = RegisterExport::filteredQuery($u, $area, $status, $module, $search)->get();
         $slug = Str::slug($area ?: 'overview');
+
+        if ($format === 'excel') {
+            $xls = RegisterExport::toExcel($rows, $area);
+            $filename = 'satyam-'.$slug.'-'.now()->format('Y-m-d').'.xls';
+
+            return response($xls, 200, [
+                'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
+                'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            ]);
+        }
 
         if ($format === 'pdf') {
             $pdf = RegisterExport::registerPdf($rows, $area, $status, $search);

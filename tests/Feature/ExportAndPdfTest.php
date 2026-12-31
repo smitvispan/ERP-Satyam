@@ -29,7 +29,7 @@ class ExportAndPdfTest extends TestCase
 
         $id = (int) DB::table('entries')->where('area', 'Invoices')->value('id');
 
-        $this->get('/?area=Invoices')->assertOk()->assertSee('Export CSV')->assertSee('Export PDF')->assertSee('/entry/'.$id.'/pdf');
+        $this->get('/?area=Invoices')->assertOk()->assertSee('Export Excel')->assertSee('Export PDF')->assertSee('/entry/'.$id.'/pdf');
         $this->get('/?area=Invoices&mode=view&id='.$id)->assertOk()->assertSee('Download PDF');
 
         $response = $this->get('/entry/'.$id.'/pdf');

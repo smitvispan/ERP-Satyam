@@ -146,6 +146,66 @@ class RegisterExport
         return $csv;
     }
 
+    /**
+     * @param  iterable<int, object>  $rows
+     */
+    public static function toExcel(iterable $rows, string $area): string
+    {
+        $items = collect($rows);
+        $extraKeys = [];
+        foreach ($items as $row) {
+            $details = json_decode($row->details ?? '{}', true) ?: [];
+            foreach (array_keys($details) as $key) {
+                if (! in_array($key, ['extra', 'part'], true) && ! in_array($key, $extraKeys, true)) {
+                    $extraKeys[] = $key;
+                }
+            }
+        }
+
+        $escape = fn (string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+        $docNo = self::smrCode($area);
+        $html = "\xEF\xBB\xBF".'<html><head><meta charset="utf-8"></head><body>';
+        $html .= '<table border="1" cellspacing="0" cellpadding="4">';
+        $html .= '<tr><th colspan="4">SATYAM METALS</th><th colspan="4">'.$escape(strtoupper($area).' REGISTER').'</th><th>'.$escape($docNo).'</th></tr>';
+        $html .= '<tr style="background:#e9eef4;font-weight:bold"><th>Reference</th><th>Module</th><th>Form Code</th><th>Title / Item</th><th>Date</th>';
+        if ($area === 'Leave' || $area === 'Overview') {
+            $html .= '<th>Through</th>';
+        }
+        $html .= '<th>Quantity / Days / Amount</th><th>Status</th><th>Created By</th><th>Created At</th>';
+        foreach ($extraKeys as $key) {
+            $html .= '<th>'.$escape(ucwords(str_replace('_', ' ', $key))).'</th>';
+        }
+        $html .= '<th>Notes</th></tr>';
+
+        foreach ($items as $row) {
+            $details = json_decode($row->details ?? '{}', true) ?: [];
+            $html .= '<tr>';
+            $html .= '<td style="mso-number-format:\'\@\'">'.$escape((string) $row->ref).'</td>';
+            $html .= '<td>'.$escape((string) $row->area).'</td>';
+            $html .= '<td>'.$escape(self::smrCode((string) $row->area)).'</td>';
+            $html .= '<td>'.$escape((string) $row->title).'</td>';
+            $html .= '<td>'.$escape((string) $row->day).'</td>';
+            if ($area === 'Leave' || $area === 'Overview') {
+                $html .= '<td>'.$escape((string) ($row->until ?? '')).'</td>';
+            }
+            $html .= '<td>'.$escape((string) $row->qty).'</td>';
+            $html .= '<td>'.$escape((string) $row->status).'</td>';
+            $html .= '<td>'.$escape((string) $row->name).'</td>';
+            $html .= '<td>'.$escape((string) $row->created_at).'</td>';
+            foreach ($extraKeys as $key) {
+                $val = $details[$key] ?? '';
+                if (is_array($val)) {
+                    $val = json_encode($val);
+                }
+                $html .= '<td>'.$escape((string) $val).'</td>';
+            }
+            $html .= '<td>'.$escape((string) ($row->notes ?? '')).'</td>';
+            $html .= '</tr>';
+        }
+
+        return $html.'</table></body></html>';
+    }
+
     public static function toZip(User $user): string
     {
         $allowed = array_values(array_filter(array_keys(config('registers')), fn (string $name): bool => $user->permits($name)));
