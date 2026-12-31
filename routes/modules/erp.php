@@ -1,0 +1,49 @@
+<?php
+
+use App\Http\Controllers\Erp\FoundationController;
+use App\Http\Controllers\Erp\OperationsController;
+use Illuminate\Support\Facades\Route;
+
+Route::controller(FoundationController::class)->prefix('erp')->name('erp.')->group(function (): void {
+    Route::get('/', 'dashboard')->name('dashboard');
+    Route::get('/search', 'search')->name('search');
+
+    Route::get('/plants', 'plants')->name('plants.index');
+    Route::post('/plants', 'storePlant')->name('plants.store');
+    Route::patch('/plants/{plant}/toggle', 'togglePlant')->name('plants.toggle');
+
+    Route::get('/departments', 'departments')->name('departments.index');
+    Route::post('/departments', 'storeDepartment')->name('departments.store');
+
+    Route::get('/roles', 'roles')->name('roles.index');
+    Route::post('/roles', 'storeRole')->name('roles.store');
+    Route::put('/roles/{role}/permissions', 'syncRolePermissions')->name('roles.permissions');
+
+    Route::get('/settings', 'settings')->name('settings.index');
+    Route::post('/settings', 'saveSettings')->name('settings.save');
+
+    Route::get('/audit-logs', 'auditLogs')->name('audit.index');
+});
+
+Route::controller(OperationsController::class)->prefix('erp')->name('erp.')->group(function (): void {
+    Route::get('/masters', 'masters')->name('masters.index');
+    Route::post('/masters/items', 'storeItem')->name('masters.items.store');
+    Route::post('/masters/aliases', 'storeAlias')->name('masters.aliases.store');
+    Route::post('/masters/machines', 'storeMachine')->name('masters.machines.store');
+    Route::post('/masters/instruments', 'storeInstrument')->name('masters.instruments.store');
+
+    Route::get('/import', 'imports')->name('import.index');
+    Route::post('/import', 'runImport')->name('import.run');
+
+    Route::get('/stock-ledger', 'stockLedger')->name('stock.index');
+    Route::post('/stock-ledger', 'storeStockMovement')->name('stock.store');
+
+    Route::get('/production', 'production')->name('production.index');
+    Route::post('/production/heats', 'storeHeat')->name('production.heats.store');
+    Route::post('/production/jobs', 'storeJobCard')->name('production.jobs.store');
+
+    Route::get('/quality', 'quality')->name('quality.index');
+    Route::post('/quality/rejections', 'storeRejection')->name('quality.rejections.store');
+
+    Route::get('/analytics', 'analytics')->name('analytics.index');
+});
