@@ -17,10 +17,14 @@ fi
 
 if [ -z "${APP_KEY}" ]; then
     php artisan key:generate --force --no-interaction
+    APP_KEY_VAL="$(grep '^APP_KEY=' /var/www/html/.env | cut -d'=' -f2-)"
+    export APP_KEY="${APP_KEY_VAL}"
 fi
 
 if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
     touch /var/www/html/database/database.sqlite
+    export SESSION_DRIVER="${SESSION_DRIVER:-file}"
+    export CACHE_STORE="${CACHE_STORE:-file}"
 fi
 
 php artisan config:clear
