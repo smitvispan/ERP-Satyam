@@ -162,7 +162,12 @@ class RegisterController extends Controller
             $extra = app(OrderPlanner::class)->options($u, $record?->id);
         }
         if (in_array($area, ['Stock In', 'Stock Out'], true) && in_array($mode, ['new', 'edit'], true) && $u->permits('Products')) {
-            $extra['stockParts'] = Product::records()->orderBy('title')->get(['ref', 'title']);
+            $extra['stockParts'] = Product::records()->orderBy('title')->get(['ref', 'title'])
+                ->merge(DB::table('products')->orderBy('sku')->get(['sku as ref', 'name as title']))
+                ->merge(DB::table('erp_items')->orderBy('item_code')->get(['item_code as ref', 'name as title']))
+                ->unique('ref')
+                ->sortBy('ref')
+                ->values();
         }
 
         if ($mode === 'new' && ! in_array($area, ['Team', 'Leave'], true)) {
