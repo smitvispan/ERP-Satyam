@@ -36,13 +36,16 @@ Route::controller(OperationsController::class)->prefix('erp')->name('erp.')->gro
     Route::post('/import', 'runImport')->name('import.run');
 
     Route::get('/stock-ledger', 'stockLedger')->name('stock.index');
+    Route::get('/stock-ledger/pdf', 'downloadStockPdf')->name('stock.pdf');
     Route::post('/stock-ledger', 'storeStockMovement')->name('stock.store');
 
     Route::get('/production', 'production')->name('production.index');
+    Route::get('/production/pdf', 'downloadHeatPdf')->name('production.pdf');
     Route::post('/production/heats', 'storeHeat')->name('production.heats.store');
     Route::post('/production/jobs', 'storeJobCard')->name('production.jobs.store');
 
     Route::get('/quality', 'quality')->name('quality.index');
+    Route::get('/quality/pdf', 'downloadRejectionPdf')->name('quality.pdf');
     Route::post('/quality/rejections', 'storeRejection')->name('quality.rejections.store');
 
     Route::get('/analytics', 'analytics')->name('analytics.index');

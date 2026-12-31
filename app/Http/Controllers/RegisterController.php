@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -69,11 +70,11 @@ class RegisterController extends Controller
         $work = collect();
         $module = null;
         if ($area === 'Overview') {
-            $orders = (clone $q)->where('e.area', 'Orders')->selectRaw('e.status, COUNT(*) as amount')->groupBy('e.status')->pluck('amount', 'status');
-            $work = (clone $q)->whereIn('e.area', ['Foundry', 'Machining', 'Quality'])->where('e.status', 'Open')->selectRaw('e.area, COUNT(*) as amount')->groupBy('e.area')->pluck('amount', 'area');
+            $orders = (clone $q)->where('e.area', 'Orders')->select('e.status', DB::raw('COUNT(*) as amount'))->groupBy('e.status')->pluck('amount', 'status');
+            $work = (clone $q)->whereIn('e.area', ['Foundry', 'Machining', 'Quality'])->where('e.status', 'Open')->select('e.area', DB::raw('COUNT(*) as amount'))->groupBy('e.area')->pluck('amount', 'area');
             $today = now()->startOfDay();
             $daily = (clone $q)->whereBetween('e.created_at', [$today->copy()->subDays(6), $today->copy()->endOfDay()])
-                ->selectRaw('DATE(e.created_at) as stamp, COUNT(*) as total')->groupBy('stamp')->pluck('total', 'stamp');
+                ->select(DB::raw('DATE(e.created_at) as stamp'), DB::raw('COUNT(*) as total'))->groupBy('stamp')->pluck('total', 'stamp');
             for ($i = 6; $i >= 0; $i--) {
                 $date = $today->copy()->subDays($i)->toDateString();
                 $series[$date] = $daily[$date] ?? 0;
@@ -119,8 +120,43 @@ class RegisterController extends Controller
         $log = DB::table('history')->join('users', 'users.id', '=', 'history.user_id')->whereIn('entry_id', $rows->pluck('id'))->select('entry_id', 'name', 'action', 'history.created_at')->orderBy('history.id')->get()->groupBy('entry_id');
 
         $extra = [];
-        if ($area === 'Invoices' && in_array($mode, ['new', 'edit'], true) && $u->permits('Orders')) {
-            $extra['invoiceOrders'] = Order::records()->orderByDesc('id')->get(['ref', 'title', 'qty', 'details']);
+        if ($area === 'Invoices' && in_array($mode, ['new', 'edit'], true)) {
+            if ($u->permits('Orders')) {
+                $extra['invoiceOrders'] = Order::records()->orderByDesc('id')->get(['ref', 'title', 'qty', 'details']);
+            }
+            $extra['invoiceProducts'] = collect(DB::table('products')->orderBy('name')->get(['sku', 'name', 'hsn_code', 'uom', 'unit_price'])->map(fn ($p) => [
+                'name' => $p->name,
+                'hsn' => $p->hsn_code ?? '7325',
+                'unit' => $p->uom ?? 'pcs',
+                'price' => $p->unit_price ?? '',
+            ]))->merge(
+                Product::records()->orderBy('title')->get(['title', 'details'])->map(fn ($p) => [
+                    'name' => $p->title,
+                    'hsn' => $p->details['hsn_code'] ?? '7325',
+                    'unit' => $p->details['unit'] ?? 'pcs',
+                    'price' => $p->details['unit_price'] ?? '',
+                ])
+            )->unique('name')->values();
+
+            $extra['invoiceCustomers'] = collect(DB::table('customers')->orderBy('name')->get(['name', 'billing_address', 'phone', 'state_code', 'gstin', 'pan', 'payment_terms'])->map(fn ($c) => [
+                'name' => $c->name,
+                'address' => $c->billing_address ?? '',
+                'phone' => $c->phone ?? '',
+                'state' => $c->state_code ?? '',
+                'gstin' => $c->gstin ?? '',
+                'pan' => $c->pan ?? '',
+                'terms' => $c->payment_terms ?? '',
+            ]))->merge(
+                Customer::records()->orderBy('title')->get(['title', 'details'])->map(fn ($c) => [
+                    'name' => $c->title,
+                    'address' => $c->details['address'] ?? '',
+                    'phone' => $c->details['phone'] ?? '',
+                    'state' => $c->details['state'] ?? '',
+                    'gstin' => $c->details['gstin'] ?? '',
+                    'pan' => $c->details['pan'] ?? '',
+                    'terms' => '',
+                ])
+            )->unique('name')->values();
         }
         if ($area === 'Orders' && in_array($mode, ['new', 'edit'], true)) {
             $extra = app(OrderPlanner::class)->options($u, $record?->id);

@@ -1,0 +1,347 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 5758 >>
+stream
+BT
+/F2 17.00 Tf
+0.06 0.16 0.22 rg
+216.72 805.89 Td
+(SATYAM METALS ERP) Tj
+ET
+BT
+/F2 10.00 Tf
+0.00 0.45 0.38 rg
+140.84 789.89 Td
+(COMPLETE END-TO-END TESTING FLOW & USER ACCEPTANCE GUIDE) Tj
+ET
+BT
+/F1 8.50 Tf
+0.35 0.44 0.50 rg
+124.24 775.89 Td
+(Database: MySQL \(erp_satyam\)  |  URL: http://127.0.0.1:8000  |  Date: 31-12-2026) Tj
+ET
+0.60 w
+0.06 0.16 0.22 rg
+36.00 741.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 748.89 Td
+(1. TEST LOGIN CREDENTIALS \(Password for all: Satyam@2026\)) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 733.89 Td
+(- Admin \(Full Access\): admin@satyammetals.co.in | Role: Admin) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 720.89 Td
+(- Operations Manager: production@satyammetals.co.in | Role: Operations) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 707.89 Td
+(- HR Manager \(Leave Approval\): hr@satyammetals.co.in | Role: HR) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 694.89 Td
+(- Operator / Employee: operator@satyammetals.co.in | Role: Employee) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 681.89 Td
+(Test 1: Sign in as Operator -> verify they ONLY see Overview & Leave \(cannot open Invoices/Team/Plants\).) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 668.89 Td
+(Test 2: Sign in as Admin -> verify all modules, Plants, Roles, Analytics & Audit Logs are accessible.) Tj
+ET
+0.60 w
+0.06 0.16 0.22 rg
+36.00 631.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 638.89 Td
+(2. MASTER DATA & ZERO-PADDED PART ALIASES \(/erp/masters\)) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 623.89 Td
+(- Open Parts & Machines \(/erp/masters\). Verify seeded items: 90SB3, 90SB5, 100LB3, 112M, 160IBC.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 610.89 Td
+(- Verify KIPRA alias 1600605010 is linked to 160IBC \(leading zeros preserved\).) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 597.89 Td
+(- Add a new Item and a new Customer Alias with leading zeros \(e.g. 009988\) -> confirm saved.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 584.89 Td
+(- Switch to Machines tab \(VTL-01..04, CNC-01, IND-01, CUP-01\) and Instruments tab \(SM-QC-002 Overdue\).) Tj
+ET
+0.60 w
+0.06 0.16 0.22 rg
+36.00 547.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 554.89 Td
+(3. EXCEL / CSV IMPORT ENGINE \(/erp/import\)) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 539.89 Td
+(- Open Excel Import \(/erp/import\). Upload a .csv or .xlsx with columns: item_code, name, frame_size,) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 526.89 Td
+(material_grade, casting_weight_kg, hsn_code.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 513.89 Td
+(- Verify duplicate item_codes are skipped and new ones are imported, with counts logged in Import Batch History.) Tj
+ET
+0.60 w
+0.06 0.16 0.22 rg
+36.00 476.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 483.89 Td
+(4. COMMERCIAL ORDER -> INVOICE -> PDF DOWNLOAD \(/?area=Invoices\)) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 468.89 Td
+(- Open Orders \(/?area=Orders\): verify KIPRA PO 5002966 \(450 pcs\).) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 455.89 Td
+(- Open Invoices \(/?area=Invoices\): click + New invoice -> select "Copy from order" -> pick PO 5002966.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 442.89 Td
+(- Add GST 18% \(SGST+CGST or IGST\), save invoice -> verify server-calculated Grand Total & Indian words.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 429.89 Td
+(- Click "PDF" on the invoice row OR "Download PDF" inside View -> verify Sales Invoice A4 PDF downloads.) Tj
+ET
+0.60 w
+0.06 0.16 0.22 rg
+36.00 392.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 399.89 Td
+(5. FOUNDRY HEAT -> 3-STAGE STOCK -> MACHINE SHOP JOB CARD) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 384.89 Td
+(- Open Heats & Job Cards \(/erp/production\): log a new Heat \(e.g. H-2026-002, Poured 100, Good 95, Rej 5\).) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 371.89 Td
+(- Open 3-Stage Stock \(/erp/stock-ledger\): verify Foundry Stock automatically increased by +95.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 358.89 Td
+(- Try posting an OUT movement larger than available stock -> verify system blocks negative stock.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 345.89 Td
+(- Post Foundry OUT 50 -> MachineShop IN 50 -> MachineShop OUT 40 -> RFD IN 40 and verify balances.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 332.89 Td
+(- Log a Machine Shop Job Card on VTL-01 linked to the Heat.) Tj
+ET
+0.60 w
+0.06 0.16 0.22 rg
+36.00 295.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 302.89 Td
+(6. QUALITY REJECTIONS \(SMR/QC/09\) & CAPA \(SMR/QC/08\)) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 287.89 Td
+(- Open Rejections \(/erp/quality\): select item 90SB3, defect BH \(Blow Hole\), Prod 100, Rej 4.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 274.89 Td
+(- Verify system auto-calculates Ok Qty = 96, Rej % = 4.00%, Rej Wt = 31.800 kg.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 261.89 Td
+(- Open Complaints \(/?area=Complaints\) -> View CAPA-75 -> click "Download PDF" -> verify SMR/QC/08 CAPA PDF.) Tj
+ET
+0.60 w
+0.06 0.16 0.22 rg
+36.00 224.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 231.89 Td
+(7. HR LEAVE APPLICATION \(SMR HR 05\) & APPROVALS) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 216.89 Td
+(- Sign in as Operator \(operator@satyammetals.co.in\) -> open Leave -> Request Leave \(dates + handover + reason\).) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 203.89 Td
+(- View the Leave entry -> click "Download PDF" -> verify SMR HR 05 Leave Application PDF.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 190.89 Td
+(- Sign in as HR \(hr@satyammetals.co.in\) -> open the Pending Leave -> click Approve \(cannot self-approve own) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 177.89 Td
+(leave\).) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 900 >>
+stream
+0.60 w
+0.06 0.16 0.22 rg
+36.00 789.89 523.28 20.00 re
+f
+BT
+/F2 9.50 Tf
+1.00 1.00 1.00 rg
+44.00 796.89 Td
+(8. DATA EXPORTS, ANALYTICS & AUDIT LOGS) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 781.89 Td
+(- On any register \(Customers, Orders, Invoices\), apply a search filter and click Export CSV and Export PDF.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 768.89 Td
+(- On Overview \(/\), click "Export All \(ZIP\)" -> verify ZIP contains 00-All-Records.csv and per-module CSVs.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 755.89 Td
+(- Open Analytics \(/erp/analytics\) -> verify live Foundry Yield %, 3-Stage Stock, Rejection %, and Calibration Due.) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 742.89 Td
+(- Open Audit Logs \(/erp/audit-logs\) and phpMyAdmin \(http://localhost/phpmyadmin -> erp_satyam\) to verify all 46) Tj
+ET
+BT
+/F1 8.80 Tf
+0.10 0.18 0.25 rg
+42.00 729.89 Td
+(tables.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000006129 00000 n 
+0000006271 00000 n 
+0000007221 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+7363
+%%EOF

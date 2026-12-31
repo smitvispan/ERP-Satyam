@@ -25,11 +25,25 @@
         @csrf
         <label>Item Code *<input name="item_code" required maxlength="60" placeholder="90SB3"></label>
         <label>Item Name *<input name="name" required maxlength="140" placeholder="90 SB3 Stator Body"></label>
-        <label>Frame Size<input name="frame_size" maxlength="60" placeholder="90"></label>
-        <label>Material Grade<input name="material_grade" maxlength="60" placeholder="FG 200"></label>
+        <label>Frame Size
+            <select name="frame_size">
+                <option value="">-- Select Frame --</option>
+                @foreach($frameSizes as $fs)<option value="{{ $fs }}">{{ $fs }}</option>@endforeach
+            </select>
+        </label>
+        <label>Material Grade
+            <select name="material_grade">
+                <option value="">-- Select Grade --</option>
+                @foreach($grades as $g)<option value="{{ $g }}">{{ $g }}</option>@endforeach
+            </select>
+        </label>
         <label>Casting Wt (kg)<input name="casting_weight_kg" type="number" step="0.001" min="0" value="0"></label>
         <label>Machining Wt (kg)<input name="machining_weight_kg" type="number" step="0.001" min="0" value="0"></label>
-        <label>HSN Code<input name="hsn_code" maxlength="20" placeholder="7325"></label>
+        <label>HSN Code
+            <select name="hsn_code">
+                @foreach($hsnCodes as $hsn)<option value="{{ $hsn }}" @selected($hsn==='7325')>{{ $hsn }}</option>@endforeach
+            </select>
+        </label>
         <label>Drawing No.<input name="drawing_no" maxlength="80"></label>
         <label>Revision<input name="revision_no" maxlength="20" value="00"></label>
         <div class="wide actions"><button type="submit">Save Item</button></div>
@@ -45,7 +59,12 @@
                 @foreach($allItems as $it)<option value="{{ $it->id }}">{{ $it->item_code }} &mdash; {{ $it->name }}</option>@endforeach
             </select>
         </label>
-        <label>Customer Name *<input name="customer_name" required maxlength="140" placeholder="KIPRA"></label>
+        <label>Customer Name *
+            <select name="customer_name" required>
+                <option value="">-- Select Customer --</option>
+                @foreach($customers as $cust)<option value="{{ $cust }}">{{ $cust }}</option>@endforeach
+            </select>
+        </label>
         <label>Customer Part Code *<input name="customer_part_code" required maxlength="60" placeholder="1600605010"></label>
         <div class="wide actions"><button type="submit">Link Alias</button></div>
     </form>

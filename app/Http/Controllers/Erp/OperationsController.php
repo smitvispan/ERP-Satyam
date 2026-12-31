@@ -16,10 +16,12 @@ use App\Models\ErpStockMovement;
 use App\Models\Plant;
 use App\Services\AuditLogger;
 use App\Services\ExcelImportService;
+use App\Services\RegisterExport;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -42,7 +44,24 @@ class OperationsController extends Controller
         $instruments = ErpInstrument::query()->with('plant:id,code')->orderBy('next_due_date')->get();
         $defects = ErpDefectType::query()->orderBy('stage')->orderBy('code')->get();
 
-        return view('modules.erp.masters', compact('tab', 'plants', 'items', 'allItems', 'machines', 'instruments', 'defects'));
+        $customers = DB::table('customers')->pluck('name')
+            ->merge(DB::table('entries')->whereNull('deleted_at')->where('area', 'Customers')->pluck('title'))
+            ->filter()->unique()->sort()->values();
+
+        $grades = collect(['FG 150', 'FG 200', 'FG 260', 'EN-GJL-200', 'SG 400/12', 'SG 500/7'])
+            ->merge(ErpItem::query()->whereNotNull('material_grade')->pluck('material_grade'))
+            ->merge(DB::table('products')->whereNotNull('material_grade')->pluck('material_grade'))
+            ->filter()->unique()->values();
+
+        $frameSizes = collect(['80', '90', '100', '112', '132', '160', '180', '200', '225', '250', '280', '315', '550', '715', '870'])
+            ->merge(ErpItem::query()->whereNotNull('frame_size')->pluck('frame_size'))
+            ->filter()->unique()->values();
+
+        $hsnCodes = collect(['7325', '7326', '8483', '8503'])
+            ->merge(ErpItem::query()->whereNotNull('hsn_code')->pluck('hsn_code'))
+            ->filter()->unique()->values();
+
+        return view('modules.erp.masters', compact('tab', 'plants', 'items', 'allItems', 'machines', 'instruments', 'defects', 'customers', 'grades', 'frameSizes', 'hsnCodes'));
     }
 
     public function storeItem(Request $request): RedirectResponse
@@ -225,8 +244,11 @@ class OperationsController extends Controller
         $heats = ErpHeatRecord::query()->with(['plant:id,code', 'item:id,item_code,name'])->latest('id')->paginate(10, ['*'], 'heats_page')->withQueryString();
         $allHeats = ErpHeatRecord::query()->latest('id')->limit(50)->get(['id', 'heat_no', 'material_grade']);
         $jobs = ErpJobCard::query()->with(['machine:id,code,name', 'item:id,item_code,name', 'heat:id,heat_no'])->latest('id')->paginate(10, ['*'], 'jobs_page')->withQueryString();
+        $grades = collect(['FG 150', 'FG 200', 'FG 260', 'EN-GJL-200', 'SG 400/12', 'SG 500/7'])
+            ->merge(ErpItem::query()->whereNotNull('material_grade')->pluck('material_grade'))
+            ->filter()->unique()->values();
 
-        return view('modules.erp.production', compact('plants', 'items', 'machines', 'heats', 'allHeats', 'jobs'));
+        return view('modules.erp.production', compact('plants', 'items', 'machines', 'heats', 'allHeats', 'jobs', 'grades'));
     }
 
     public function storeHeat(Request $request): RedirectResponse
@@ -373,5 +395,51 @@ class OperationsController extends Controller
             ->get();
 
         return view('modules.erp.analytics', compact('kpis', 'topDefects'));
+    }
+
+    public function downloadHeatPdf(Request $request): Response
+    {
+        $this->authorizeOps($request);
+        $heats = ErpHeatRecord::query()->with('item:id,name')->latest('id')->get();
+        $pdf = RegisterExport::heatLogPdf($heats);
+
+        return response($pdf, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="Satyam-SMR-PROD-07-Melting-Log.pdf"',
+        ]);
+    }
+
+    public function downloadRejectionPdf(Request $request): Response
+    {
+        $this->authorizeOps($request);
+        $rejections = ErpRejection::query()->with(['item:id,name', 'defect:id,code,name'])->latest('id')->get();
+        $pdf = RegisterExport::rejectionReportPdf($rejections);
+
+        return response($pdf, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="Satyam-SMR-QC-09-Rejection-Report.pdf"',
+        ]);
+    }
+
+    public function downloadStockPdf(Request $request): Response
+    {
+        $this->authorizeOps($request);
+        $balances = DB::table('erp_stock_movements as m')
+            ->join('erp_items as i', 'i.id', '=', 'm.item_id')
+            ->groupBy('i.id', 'i.item_code', 'i.name')
+            ->selectRaw("
+                i.id, i.item_code, i.name,
+                SUM(CASE WHEN m.location_stage='Foundry' THEN (CASE WHEN m.direction='IN' THEN m.qty ELSE -m.qty END) ELSE 0 END) AS foundry_qty,
+                SUM(CASE WHEN m.location_stage='MachineShop' THEN (CASE WHEN m.direction='IN' THEN m.qty ELSE -m.qty END) ELSE 0 END) AS machining_qty,
+                SUM(CASE WHEN m.location_stage='RFD' THEN (CASE WHEN m.direction='IN' THEN m.qty ELSE -m.qty END) ELSE 0 END) AS rfd_qty
+            ")
+            ->orderBy('i.item_code')
+            ->get();
+        $pdf = RegisterExport::stockSheetPdf($balances);
+
+        return response($pdf, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="Satyam-SMR-PROD-02-Stock-Sheet.pdf"',
+        ]);
     }
 }

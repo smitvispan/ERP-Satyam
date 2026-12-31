@@ -7,7 +7,7 @@ $units=collect($bill['lines'])->groupBy('unit');
 <div class="paper-scroll">
 <article class="bill">
 <div class="bill-brand">SATYAM METALS</div>
-<div class="bill-center">{{$details['seller_address']??'Plot No. 158, 159, 160, 162, 163, SIDC Road, Nr. Jayashree School, Veraval (Shapar) 360024, Gujarat - 24'}}<br>{{$details['contact']??''}}</div>
+<div class="bill-center">{{$details['seller_address']??'PLOT NO.158,159,160,162,163, SIDC ROAD, Nr.JAYASHREE SCHOOL, VERAVAL(SHAPAR)-360024 Gujarat - 24'}}<br>{{$details['contact']??'Phone: 9824498204  Email: account@satyammetals.co.in'}}</div>
 <div class="bill-band">SALES INVOICE <span>ORIGINAL FOR RECIPIENT</span></div>
 <div class="bill-pair">
 <div><b>To, {{strtoupper($details['customer']??'')}}</b>
@@ -55,7 +55,7 @@ Delivery date &nbsp; {{$details['delivery_date']??'-'}}</div>
 </div>
 <div class="bill-words">INR {{ucfirst($words(intdiv($bill['total'],100)))}} rupees @if($bill['total']%100) and {{$words($bill['total']%100)}} paise @endif only</div>
 <div class="bill-pair bill-footer">
-<div>Company GSTIN &nbsp; {{$details['seller_gstin']??'-'}}<br>Company PAN &nbsp; {{$details['seller_pan']??'-'}}<br><br>Subject to Rajkot jurisdiction. &nbsp; E. &amp; O. E.</div>
+<div>Company's GSTIN No: &nbsp; {{$details['seller_gstin']??'24AAPFS0784G1ZY'}}<br>Company's PAN No: &nbsp; {{$details['seller_pan']??'AAPFS0784G'}}<br><br>Subject to RAJKOT Jurisdiction. &nbsp; E. &amp; O. E.</div>
 <div><b>FOR, SATYAM METALS</b><br><br><br>Authorised Signatory</div>
 </div>
 </article>

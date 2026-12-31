@@ -5,7 +5,10 @@
 @section('content')
 <div class="heading">
     <h1>@include('plant-icon',['icon'=>'Stock In'])<span><small>Phase 4 &middot; STOCK SHEET.xlsx</small>3-Stage Stock Ledger<strong>Immutable Foundry, Machine Shop &amp; Ready-For-Dispatch (RFD) balances</strong></span></h1>
-    <a class="outline" href="{{ route('erp.dashboard') }}">&larr; Dashboard</a>
+    <div class="actions">
+        <a class="primary" href="{{ route('erp.stock.pdf') }}">Stock Sheet PDF (SMR/PROD/02)</a>
+        <a class="outline" href="{{ route('erp.dashboard') }}">&larr; Dashboard</a>
+    </div>
 </div>
 
 <section class="box record-panel" style="margin-bottom:18px">

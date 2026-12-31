@@ -65,7 +65,8 @@ class User extends Authenticatable
             return in_array('view', $rights, true) && in_array($action, $rights, true);
         }
 
-        return in_array($this->role, ['Admin', 'Operations'], true) || ($this->role === 'HR' && $area === 'Leave');
+        return in_array($this->role, ['Admin', 'Operations'], true)
+            || ($this->role === 'HR' && ($area === 'Leave' || (in_array($area, ['Complaints', 'Maintenance'], true) && $action === 'view')));
     }
 
     public function canChangeEntry(object $entry, string $action): bool

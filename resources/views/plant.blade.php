@@ -393,5 +393,5 @@ document.addEventListener('keydown',event=>{
 });
 rail.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
 </script>
-@include('partials.voice-input')
+{{-- @include('partials.voice-input') --}}
 </body></html>

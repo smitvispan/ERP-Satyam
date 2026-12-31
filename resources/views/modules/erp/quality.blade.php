@@ -5,7 +5,10 @@
 @section('content')
 <div class="heading">
     <h1>@include('plant-icon',['icon'=>'Quality'])<span><small>Phases 8–10 &middot; SMR/QC/09 Rejection Sheet</small>Quality &amp; Rejections<strong>Auto-calculated Ok Qty, Rejection % and Rejection Weight</strong></span></h1>
-    <a class="outline" href="{{ route('erp.analytics.index') }}">Live Analytics &rarr;</a>
+    <div class="actions">
+        <a class="primary" href="{{ route('erp.quality.pdf') }}">Rejection Report PDF (SMR/QC/09)</a>
+        <a class="outline" href="{{ route('erp.analytics.index') }}">Live Analytics &rarr;</a>
+    </div>
 </div>
 
 <section class="box record-panel" style="margin-bottom:18px">
