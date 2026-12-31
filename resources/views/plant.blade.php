@@ -87,8 +87,23 @@ $columns = array_slice($design,3);
 <h1>@include('plant-icon',['icon'=>$area])<span><small>{{collect($groups)->search(fn($list)=>in_array($area,$list,true))}} &middot; {{\App\Services\RegisterExport::smrCode($area)}}</small>{{$area}}<strong>{{$caption}}</strong></span></h1>
 @if($mode!=='list')
 <a class="outline" href="{{$base}}">&larr; Back to {{$area}}</a>
-@elseif($u->permits($area,'add'))
+@else
+<div class="actions">
+@if(!$team)
+@php
+$topExportParams = http_build_query(array_filter([
+    'area' => $area,
+    'status' => $status ?? null,
+    'q' => request('q'),
+], fn ($v) => $v !== null && $v !== ''));
+@endphp
+<a class="outline" href="/export?{{$topExportParams}}&format=csv">Export CSV</a>
+<a class="outline" href="/export?{{$topExportParams}}&format=pdf">Export PDF</a>
+@endif
+@if($u->permits($area,'add'))
 <a class="primary" href="{{$base}}&mode=new">+ {{$team?'Add user':($area==='Leave'?'Request leave':'New '.strtolower($noun))}}</a>
+@endif
+</div>
 @endif
 </div>
 @endif
