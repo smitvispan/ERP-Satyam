@@ -354,44 +354,39 @@ class RegisterExport
         // Outer top header box (matching real Satyam Metals slip)
         $top = $pdf->y() + 4;
         $pdf->rect($m, $top, $w, 48, null, $border, 0.8);
-        $pdf->text($m, $top - 18, 'SATYAM METALS', 17, true, '0.05 0.08 0.12', 'center', $w);
+        $pdf->text($m + 8, $top - 18, 'SATYAM METALS', 17, true, '0.05 0.08 0.12', 'center', $w - 16);
         $sellerAddr = (string) ($details['seller_address'] ?? self::SELLER_ADDRESS);
-        $pdf->text($m, $top - 31, $sellerAddr, 7.6, false, '0.15 0.18 0.22', 'center', $w);
+        $pdf->text($m + 8, $top - 31, $sellerAddr, 7.6, false, '0.15 0.18 0.22', 'center', $w - 16);
         $contact = (string) (($details['contact'] ?? null) ?: self::SELLER_CONTACT);
-        $pdf->text($m, $top - 42, $contact, 8, false, '0.15 0.18 0.22', 'center', $w);
+        $pdf->text($m + 8, $top - 42, $contact, 8, false, '0.15 0.18 0.22', 'center', $w - 16);
 
         // Band: SALES INVOICE | ORIGINAL FOR RECIPIENT
         $bandTop = $top - 48;
         $pdf->rect($m, $bandTop, $w, 18, null, $border, 0.8);
-        $pdf->text($m, $bandTop - 12, 'S A L E S   I N V O I C E', 9.5, true, '0.05 0.08 0.12', 'center', $w);
-        $pdf->text($m, $bandTop - 12, 'ORIGINAL FOR RECIPIENT', 7.8, true, '0.15 0.18 0.22', 'right', $w - 6);
+        $pdf->text($m + 8, $bandTop - 12, 'S A L E S   I N V O I C E', 9.5, true, '0.05 0.08 0.12', 'center', $w - 16);
+        $pdf->text($m, $bandTop - 12, 'ORIGINAL FOR RECIPIENT', 7.8, true, '0.15 0.18 0.22', 'right', $w - 10);
 
         // Party & Invoice Meta two-column box
         $boxTop = $bandTop - 18;
         $leftW = $w * 0.54;
         $rightW = $w - $leftW;
-        $pdf->rect($m, $boxTop, $leftW, 92, null, $border, 0.7);
-        $pdf->rect($m + $leftW, $boxTop, $rightW, 92, null, $border, 0.7);
-
-        $ly = $boxTop - 13;
-        $pdf->text($m + 6, $ly, 'To,  '.strtoupper((string) ($details['customer'] ?? '-')), 9.2, true);
-        $ly -= 13;
-        foreach (array_slice($pdf->wrapText((string) ($details['address'] ?? '-'), $leftW - 14, 8.2), 0, 2) as $addrLine) {
-            $pdf->text($m + 14, $ly, $addrLine, 8.2);
-            $ly -= 11;
+        $party = [];
+        foreach (['To,  '.strtoupper((string) ($details['customer'] ?? '-')), $details['address'] ?? '-', 'State & Code : '.($details['state'] ?? '-'), 'Ph. No : '.($details['phone'] ?? '-'), "Party's GSTIN No:  ".($details['gstin'] ?? '-'), "Party's PAN No:  ".($details['pan'] ?? '-')] as $k => $field) {
+            $size = $k === 0 ? 9.2 : 8.2;
+            foreach ($pdf->wrapText(preg_replace('/\s+/u', ' ', $field), $leftW - 18, $size, $k === 0) as $text) {
+                $party[] = [$text, $size, $k === 0];
+            }
         }
-        $pdf->text($m + 14, $ly, 'State & Code : '.($details['state'] ?? '-'), 8.2);
-        $ly -= 12;
-        $pdf->text($m + 14, $ly, 'Ph. No : '.($details['phone'] ?? '-'), 8.2);
-        $ly -= 14;
-        $pdf->line($m, $ly + 8, $m + $leftW, $ly + 8, $border, 0.5);
-        $pdf->text($m + 6, $ly - 2, "Party's GSTIN No:  ".($details['gstin'] ?? '-'), 8.2);
-        $ly -= 12;
-        $pdf->text($m + 6, $ly - 2, "Party's PAN No:    ".($details['pan'] ?? '-'), 8.2);
+        $boxHeight = max(94, 16 + count($party) * 12);
+        $pdf->rect($m, $boxTop, $leftW, $boxHeight, null, $border, 0.7);
+        $pdf->rect($m + $leftW, $boxTop, $rightW, $boxHeight, null, $border, 0.7);
+        foreach ($party as $index => [$text,$size,$bold]) {
+            $pdf->text($m + 8, $boxTop - 15 - $index * 12, $text, $size, $bold, '0.05 0.08 0.12', 'left', $leftW - 16);
+        }
 
         $rx = $m + $leftW;
         $pdf->rect($rx, $boxTop, $rightW, 18, '0.94 0.95 0.96', $border, 0.6);
-        $pdf->text($rx + 6, $boxTop - 12, 'Invoice No.:  '.$record->ref, 8.5, true);
+        $pdf->text($rx + 6, $boxTop - 12, 'Invoice No.:  '.$record->ref, 8.5, true, '0.05 0.08 0.12', 'left', $rightW - 98);
         $pdf->text($rx, $boxTop - 12, 'Date: '.date('d/m/Y', strtotime((string) $record->day)), 8.5, true, '0.05 0.08 0.12', 'right', $rightW - 6);
 
         $ry = $boxTop - 32;
@@ -402,47 +397,69 @@ class RegisterExport
             ['Delivery Date :', (string) ($details['delivery_date'] ?? '-')],
         ] as [$label, $val]) {
             $pdf->text($rx + 6, $ry, $label, 8.5, true);
-            $pdf->text($rx + 92, $ry, $val, 8.5);
+            $pdf->text($rx + 92, $ry, $val, 8.5, false, '0.05 0.08 0.12', 'left', $rightW - 100);
             $ry -= 14;
         }
 
         // Line items table with full vertical borders
-        $tblTop = $boxTop - 92;
-        $cols = [0, 26, 200, 255, 330, 395, 440, $w];
+        $tblTop = $boxTop - $boxHeight;
+        $cols = [0, 26, 195, 250, 325, 388, 434, $w];
         $headers = ['No.', 'Particulars', 'HSN No.', 'Quantity', 'Rate', 'GST%', 'Amount'];
-        $x = $m;
-        foreach ($headers as $i => $h) {
-            $cw = $cols[$i + 1] - $cols[$i];
-            $pdf->rect($x, $tblTop, $cw, 19, null, $border, 0.7);
-            $pdf->text($x + 3, $tblTop - 13, $h, 8.2, true, '0.05 0.08 0.12', $i >= 3 ? 'right' : 'left', $cw - 6);
-            $x += $cw;
-        }
+        $nextPage = static function () use ($pdf, $m, $w, $record): float {
+            $pdf->addPage();
+            $pdf->text($m + 5, $pdf->y() - 12, 'SATYAM METALS    /    SALES INVOICE    '.$record->ref.'    (continued)', 10, true, '0.05 0.08 0.12', 'left', $w - 10);
 
+            return $pdf->y() - 24;
+        };
+        $drawHeader = static function (float $tblTop) use ($pdf, $m, $cols, $headers, $border): void {
+            $x = $m;
+            foreach ($headers as $i => $h) {
+                $cw = $cols[$i + 1] - $cols[$i];
+                $pdf->rect($x, $tblTop, $cw, 19, '0.93 0.95 0.97', $border, 0.7);
+                $pdf->text($x + 4, $tblTop - 13, $h, 8.2, true, '0.05 0.08 0.12', $i >= 3 ? 'right' : 'left', $cw - 10);
+                $x += $cw;
+            }
+
+        };
+        $drawHeader($tblTop);
         $rowY = $tblTop - 19;
         $minRows = max(10, count($bill['lines']));
         for ($idx = 0; $idx < $minRows; $idx++) {
             $line = $bill['lines'][$idx] ?? null;
+            $names = $pdf->wrapText((string) ($line['title'] ?? ''), $cols[2] - $cols[1] - 10, 8.2, true);
+            $rowHeight = max(18, count($names) * 11 + 7);
+            if ($rowY - $rowHeight < $m + 20) {
+                $tblTop = $nextPage();
+                $drawHeader($tblTop);
+                $rowY = $tblTop - 19;
+            }
             $x = $m;
             for ($c = 0; $c < 7; $c++) {
                 $cw = $cols[$c + 1] - $cols[$c];
-                $pdf->rect($x, $rowY, $cw, 18, null, $border, 0.4);
+                $pdf->rect($x, $rowY, $cw, $rowHeight, null, $border, 0.4);
                 if ($line) {
                     $val = match ($c) {
                         0 => (string) ($idx + 1),
-                        1 => mb_strimwidth((string) $line['title'], 0, 34, '...'),
+                        1 => $names[0],
                         2 => (string) $line['hsn'],
                         3 => $line['qty'].' '.$line['unit'],
                         4 => number_format((float) $line['price'], 2),
                         5 => number_format((float) $line['rate'], 2),
                         6 => $money((int) $line['amount']),
                     };
-                    $pdf->text($x + 3, $rowY - 12, $val, 8.2, $c === 1, '0.05 0.08 0.12', $c >= 3 ? 'right' : 'left', $cw - 6);
+                    foreach (($c === 1 ? $names : [$val]) as $offset => $value) {
+                        $pdf->text($x + 5, $rowY - 12 - $offset * 11, $value, 8.2, $c === 1, '0.05 0.08 0.12', $c >= 3 ? 'right' : 'left', $cw - 10);
+                    }
                 }
                 $x += $cw;
             }
-            $rowY -= 18;
+            $rowY -= $rowHeight;
         }
 
+        $botH = max(110, 68 + 15 * count($bill['groups']));
+        if ($rowY < $m + 112 + $botH) {
+            $rowY = $nextPage();
+        }
         // Sub Total row
         $qtySummary = $units->map(fn ($group, $unit) => $group->sum('qty').' '.$unit)->implode(', ');
         $pdf->rect($m, $rowY, $cols[3], 19, null, $border, 0.7);
@@ -458,11 +475,11 @@ class RegisterExport
         $botTop = $rowY - 19;
         $botLeftW = $cols[5];
         $botRightW = $w - $botLeftW;
-        $botH = 110.0;
+
         $pdf->rect($m, $botTop, $botLeftW, $botH, null, $border, 0.7);
         $pdf->rect($m + $botLeftW, $botTop, $botRightW, $botH, null, $border, 0.7);
 
-        $pdf->text($m + 5, $botTop - 12, 'Note : '.mb_strimwidth((string) ($record->notes ?? ''), 0, 58, '...'), 8.2, true);
+        $pdf->text($m + 5, $botTop - 12, 'Note : '.mb_strimwidth((string) ($record->notes ?? ''), 0, 58, '...'), 8.2, true, '0.05 0.08 0.12', 'left', $botLeftW - 10);
 
         // GST Summary sub-table
         $gstTop = $botTop - 26;
@@ -472,7 +489,7 @@ class RegisterExport
         foreach ($gHeaders as $i => $gh) {
             $cw = $gCols[$i + 1] - $gCols[$i];
             $pdf->rect($gx, $gstTop, $cw, 15, null, $border, 0.5);
-            $pdf->text($gx + 2, $gstTop - 11, $gh, 7, true);
+            $pdf->text($gx + 2, $gstTop - 11, $gh, 7, true, '0.05 0.08 0.12', 'left', $cw - 4);
             $gx += $cw;
         }
         $gy = $gstTop - 15;
@@ -509,31 +526,31 @@ class RegisterExport
 
         // Right Totals box
         $pdf->text($m + $botLeftW + 8, $botTop - 22, 'Sub Total', 8.8, true);
-        $pdf->text($m + $botLeftW, $botTop - 22, $money($bill['base']), 8.8, true, '0.05 0.08 0.12', 'right', $botRightW - 8);
+        $pdf->text($m + $botLeftW + 66, $botTop - 22, $money($bill['base']), 8.8, true, '0.05 0.08 0.12', 'right', $botRightW - 74);
         $pdf->text($m + $botLeftW + 8, $botTop - 44, 'Total GST', 8.8, true);
-        $pdf->text($m + $botLeftW, $botTop - 44, $money($bill['tax']), 8.8, true, '0.05 0.08 0.12', 'right', $botRightW - 8);
+        $pdf->text($m + $botLeftW + 66, $botTop - 44, $money($bill['tax']), 8.8, true, '0.05 0.08 0.12', 'right', $botRightW - 74);
         $pdf->line($m + $botLeftW, $botTop - $botH + 26, $m + $w, $botTop - $botH + 26, $border, 0.7);
         $pdf->text($m + $botLeftW + 8, $botTop - $botH + 9, 'Grand Total', 9.5, true);
-        $pdf->text($m + $botLeftW, $botTop - $botH + 9, $money($bill['total']), 10, true, '0.05 0.08 0.12', 'right', $botRightW - 8);
+        $pdf->text($m + $botLeftW + 66, $botTop - $botH + 9, $money($bill['total']), 10, true, '0.05 0.08 0.12', 'right', $botRightW - 74);
 
         // Rs. in words row
         $wordsTop = $botTop - $botH;
         $pdf->rect($m, $wordsTop, $w, 20, null, $border, 0.7);
         $paise = $bill['total'] % 100;
         $inWords = 'Rs. '.ucfirst($words(intdiv($bill['total'], 100))).' rupees'.($paise ? ' and '.$words($paise).' paise' : '').' only.';
-        $pdf->text($m + 6, $wordsTop - 13, $inWords, 8.5, true);
+        $pdf->text($m + 6, $wordsTop - 13, $inWords, 8.5, true, '0.05 0.08 0.12', 'left', $w - 14);
 
         // Footer box
         $footTop = $wordsTop - 20;
         $pdf->rect($m, $footTop, $w, 68, null, $border, 0.8);
         $sellerGstin = (string) (($details['seller_gstin'] ?? null) ?: self::SELLER_GSTIN);
         $sellerPan = (string) (($details['seller_pan'] ?? null) ?: self::SELLER_PAN);
-        $pdf->text($m + 6, $footTop - 14, "Company's GSTIN No:   ".$sellerGstin, 8.2);
-        $pdf->text($m + 6, $footTop - 26, "Company's PAN No:     ".$sellerPan, 8.2);
+        $pdf->text($m + 6, $footTop - 14, "Company's GSTIN No:   ".$sellerGstin, 8.2, false, '0.05 0.08 0.12', 'left', $w - 180);
+        $pdf->text($m + 6, $footTop - 26, "Company's PAN No:     ".$sellerPan, 8.2, false, '0.05 0.08 0.12', 'left', $w - 180);
         $pdf->text($m + 6, $footTop - 54, 'Subject to RAJKOT Jurisdiction.  E. & O. E.', 8.5, true);
 
-        $pdf->text($m, $footTop - 18, 'FOR, SATYAM METALS', 9, true, '0.05 0.08 0.12', 'right', $w - 8);
-        $pdf->text($m, $footTop - 56, 'Authorised Signatory', 8.5, false, '0.15 0.18 0.22', 'right', $w - 8);
+        $pdf->text($m, $footTop - 18, 'FOR, SATYAM METALS', 9, true, '0.05 0.08 0.12', 'right', $w - 16);
+        $pdf->text($m, $footTop - 56, 'Authorised Signatory', 8.5, false, '0.15 0.18 0.22', 'right', $w - 12);
 
         return $pdf->output();
     }
