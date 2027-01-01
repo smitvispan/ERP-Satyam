@@ -26,7 +26,7 @@ class ForgingDemoSeeder extends Seeder
             $day = fn (int $offset): string => $today->copy()->addDays($offset)->toDateString();
             $add = function (string $area, string $code, string $title, int $qty, int $ago, array $fields, string $note, string $status = 'Open') use ($owner, $today): int {
                 $keys = array_map(fn (string $label): string => strtolower(str_replace(' ', '_', $label)), array_slice(config('registers')[$area], 1));
-                $details = array_combine($keys, array_slice($fields, 0, count($keys))) + ($fields[count($keys)] ?? []);
+                $details = array_combine($keys, array_pad(array_slice($fields, 0, count($keys)), count($keys), null)) + ($fields[count($keys)] ?? []);
                 $stamp = $today->copy()->subDays($ago);
                 $id = DB::table('entries')->insertGetId([
                     'area' => $area, 'title' => $title, 'ref' => 'DEMO-'.$code, 'qty' => $qty, 'day' => $stamp->toDateString(),

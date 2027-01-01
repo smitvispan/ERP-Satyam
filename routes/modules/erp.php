@@ -2,7 +2,15 @@
 
 use App\Http\Controllers\Erp\FoundationController;
 use App\Http\Controllers\Erp\OperationsController;
+use App\Http\Controllers\Erp\SourceReportController;
 use Illuminate\Support\Facades\Route;
+
+Route::controller(SourceReportController::class)->prefix('erp/sources')->name('sources.')->group(function (): void {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{id}', 'original')->whereNumber('id')->name('original');
+    Route::get('/{id}/{tab}', 'sheet')->whereNumber(['id', 'tab'])->name('sheet');
+    Route::post('/{id}/{tab}', 'sheet')->whereNumber(['id', 'tab'])->middleware('throttle:30,1,source')->name('save');
+});
 
 Route::controller(FoundationController::class)->prefix('erp')->name('erp.')->group(function (): void {
     Route::get('/', 'dashboard')->name('dashboard');

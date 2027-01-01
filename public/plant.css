@@ -264,3 +264,14 @@ main .workspace .heading h1 .ico{width:58px;height:58px;padding:13px}
  .box .sheet .actions>*{flex:1;min-width:0}
 }
 
+
+.work-tools{position:relative}
+.work-tools summary{font-weight:600;background:#e6f5f5;color:#105c65;padding:11px;border-radius:9px}
+.work-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(390px,92vw);max-height:70vh;overflow:auto;background:white;border:1px solid #ccd8df;box-shadow:0 10px 36px #11203230;border-radius:14px;padding:16px;z-index:7}
+.work-menu form{display:flex;gap:8px;align-items:end;margin-bottom:16px}
+.work-menu input{width:100%;font-size:16px}
+.work-menu a{display:block;padding:11px 4px;border-top:1px solid #e0e9ef;color:#095964;overflow-wrap:anywhere}
+.work-menu a:hover{background:#eefafa}
+.work-results{margin-block:10px}
+@media(max-width:950px){header time{display:none}.work-menu{position:fixed;top:68px;right:4vw}}
+@media(max-width:630px){header .crumb,header .profile div{display:none}.work-tools{margin-left:auto}.work-tools summary{font-size:12px;padding:10px 6px}}

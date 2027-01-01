@@ -17,3 +17,8 @@
 | **Phase 12** | Maintenance & QMS: Breakdowns, PM Schedule, Spares, Audits (`SMR/QMS/01–09`) | PM due alerts & audit closure verified |
 | **Phase 13** | Management Dashboard & Reports: Live DB KPIs, Filtered Excel/PDF Exports | Zero hardcoded stats; <2s query target |
 | **Phase 14–15** | Full UAT, Data Reconciliation & Production Cutover | 2 parallel cycles reconciled; backup/restore tested |
+
+
+## 2027-01-01 evidence review
+
+Stop at Phase 0 review. Resolve the issues in ASSUMPTIONS.md and reconcile existing Laravel migrations with the proposed keys before authorizing Phase 1. Respect phases 1 through 15 in the original plan. Require permission, rollback and calculation tests at each release.

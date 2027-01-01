@@ -22,6 +22,7 @@ $groups = [
         ['label' => '3-Stage Stock', 'url' => route('erp.stock.index'), 'icon' => 'Stock In', 'route' => 'erp.stock.*', 'ops' => true],
     ],
     'Production & QC' => [
+ ['label'=>'Production Plans','url'=>'/?area=Production+Plans','icon'=>'Foundry','area'=>'Production Plans'],
         ['label' => 'Foundry', 'url' => '/?area=Foundry', 'icon' => 'Foundry', 'area' => 'Foundry'],
         ['label' => 'Machining', 'url' => '/?area=Machining', 'icon' => 'Machining', 'area' => 'Machining'],
         ['label' => 'Heats & Job Cards', 'url' => route('erp.production.index'), 'icon' => 'Foundry', 'route' => 'erp.production.*', 'ops' => true],
@@ -39,6 +40,7 @@ $groups = [
         ['label' => 'Accounts', 'url' => '/?area=Accounts', 'icon' => 'Accounts', 'area' => 'Accounts'],
     ],
     'Administration' => [
+        ['label' => 'Source reports', 'url' => route('sources.index'), 'icon' => 'Receipts', 'route' => 'sources.*', 'admin' => true],
         ['label' => 'Team', 'url' => '/?area=Team', 'icon' => 'Team', 'admin' => true, 'active' => ($area ?? '') === 'Team'],
         ['label' => 'Analytics', 'url' => route('erp.analytics.index'), 'icon' => 'Overview', 'route' => 'erp.analytics.*', 'ops' => true],
         ['label' => 'Export All (ZIP)', 'url' => '/export?area=Overview&format=zip', 'icon' => 'Receipts', 'ops' => true],

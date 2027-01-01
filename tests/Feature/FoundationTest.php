@@ -55,6 +55,39 @@ class FoundationTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['module' => 'Roles', 'action' => 'PermissionsUpdated']);
     }
 
+    public function test_account_scope_and_login(): void
+    {
+        $this->seed(FoundationSeeder::class);
+        $admin = User::factory()->create(['role' => 'Admin']);
+        $this->actingAs($admin);
+        $this->get('/team?mode=new')->assertOk()->assertSee('Account status');
+        $dept = Department::firstOrFail();
+        $data = ['name' => 'Worker', 'email' => 'worker@example.test', 'role' => 'Employee', 'password' => 'temporary-test-only', 'is_active' => 0, 'plant_id' => $dept->plant_id, 'department_id' => $dept->id];
+        $this->post('/team', ['plant_id' => null] + $data)->assertSessionHasErrors('plant_id');
+        $this->post('/team', $data)->assertSessionHasNoErrors();
+        $worker = User::whereEmail($data['email'])->firstOrFail();
+        $this->assertDatabaseHas('audit_logs', ['module' => 'Team', 'record_id' => $worker->id]);
+        $this->get('/team?mode=view&id='.$worker->id)->assertOk()->assertSee($dept->name)->assertSee('Inactive');
+        $this->actingAs($worker)->get('/')->assertRedirect('/');
+        $this->assertGuest();
+        $this->post('/access', $data)->assertSessionHasErrors();
+        $this->assertGuest();
+        $worker->forceFill(['is_active' => true])->save();
+        $this->post('/access', $data)->assertSessionHasNoErrors();
+        $this->assertAuthenticatedAs($worker);
+        $this->assertNotNull($worker->refresh()->last_login_at);
+    }
+
+    public function test_lookup_uses_module_rights(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'Admin']));
+        $this->post('/customers', ['title' => 'Private Customer', 'day' => '2026-12-31'])->assertSessionHasNoErrors();
+        $this->getJson('/workspace/lookup?q=Private')->assertOk()->assertJsonCount(1);
+        $this->getJson('/workspace/lookup')->assertOk()->assertJsonCount(0);
+        $this->actingAs(User::factory()->create(['role' => 'Employee']));
+        $this->getJson('/workspace/lookup?q=Private')->assertOk()->assertJsonCount(0);
+    }
+
     public function test_non_admin_cannot_access_foundation_routes(): void
     {
         $employee = User::factory()->create(['role' => 'Employee']);

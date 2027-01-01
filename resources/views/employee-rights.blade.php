@@ -11,7 +11,7 @@
         <div class="grant">
             <b>{{$moduleName}}</b>
             @foreach(App\Models\User::MODULE_ACTIONS as $permission)
-                @continue($permission==='close' && $moduleName==='Leave')
+                @continue($permission==='close' && in_array($moduleName,['Leave','Complaints'],true))
                 <label>
                     <input type="checkbox" name="rights[{{$moduleName}}][]" value="{{$permission}}"
                         aria-label="{{$moduleName}} {{ucfirst($permission)}}"

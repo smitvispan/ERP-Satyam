@@ -105,3 +105,15 @@ Every mapping below is derived directly from inspecting the `.xlsx` worksheets i
   - `DR % = In-time Received Qty (IRQ) / Accepted Qty (AQ)`
   - `SR % = (QR % + DR %) / 2`
   - `Grade = IF(SR < 60.01%, "E", IF(SR > 90%, "A", IF(SR > 80%, "B", IF(SR > 70%, "C", "D"))))`
+
+
+## 2027-01-01 review
+
+phase0-sheets.json records 810 tabs from 184 workbooks, including hidden flags, header candidates, sample cell types, number formats, totals, merges, formula counts and examples, references and detected status values. 300 tabs contain formulas. No list validations verified. Unknown does not mean absent. Header candidates can contain data.
+
+phase0-columns.json covers 9770 populated columns. 42 proposed direct mappings, remainder staging only. Join by file id, sheet and column. Formula examples are evidence, never import values without recomputation. Verify text codes, dates, units and parent keys before release. Export original labels only after confirming the header row. No target approved.
+
+
+## 2027-01-01 evidence review
+
+Second pass added 124 candidate fields by exact header alignment within the same workbook. Total candidate mappings 166. Source coordinates take precedence over earlier summaries. F613 has 11 sheets including Sheet1. F598 MARCH2026 C4 reads OCTOMBER STOCK. Hold that opening until the period is confirmed.

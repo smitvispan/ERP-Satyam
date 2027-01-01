@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\User;
 use Illuminate\Database\Query\Builder;
-use Illuminate\Support\Facades\DB;
 use ZipArchive;
 
 class RegisterExport
@@ -16,6 +15,11 @@ class RegisterExport
     public const SELLER_GSTIN = '24AAPFS0784G1ZY';
 
     public const SELLER_PAN = 'AAPFS0784G';
+
+    public static function displayQuantity(object $row): string
+    {
+        return in_array($row->area, ['Customers', 'Suppliers', 'Maintenance', 'Complaints'], true) ? '' : (string) $row->qty;
+    }
 
     public static function smrCode(string $area): string
     {
@@ -44,7 +48,7 @@ class RegisterExport
     public static function filteredQuery(User $user, string $area, ?string $status, ?string $module, ?string $search): Builder
     {
         $allowed = array_values(array_filter(array_keys(config('registers')), fn (string $name): bool => $user->permits($name)));
-        $query = DB::table('entries as e')
+        $query = PlantScope::entries(true)
             ->join('users as u', 'u.id', '=', 'e.owner')
             ->whereNull('e.deleted_at')
             ->select('e.*', 'u.name');
@@ -89,7 +93,7 @@ class RegisterExport
         foreach ($items as $row) {
             $details = json_decode($row->details ?? '{}', true) ?: [];
             foreach (array_keys($details) as $key) {
-                if (! in_array($key, ['extra', 'part'], true) && ! in_array($key, $extraKeys, true)) {
+                if (! in_array($key, $extraKeys, true)) {
                     $extraKeys[] = $key;
                 }
             }
@@ -104,7 +108,7 @@ class RegisterExport
             $headers[] = ucwords(str_replace('_', ' ', $key));
         }
         $headers[] = 'Notes';
-        fputcsv($stream, $headers);
+        fputcsv($stream, $headers, ',', '"', '');
 
         foreach ($items as $row) {
             $details = json_decode($row->details ?? '{}', true) ?: [];
@@ -123,7 +127,7 @@ class RegisterExport
                 $line[] = $row->until ?? '';
             }
             $line = array_merge($line, [
-                $row->qty,
+                self::displayQuantity($row),
                 $row->status,
                 $row->name,
                 $row->created_at,
@@ -136,7 +140,7 @@ class RegisterExport
                 $line[] = (string) $val;
             }
             $line[] = (string) ($row->notes ?? '');
-            fputcsv($stream, $line);
+            fputcsv($stream, array_map(static fn (mixed $value): string => preg_match('/^[\s\x00]*[=+@-]/u', (string) $value) ? "'".$value : (string) $value, $line), ',', '"', '');
         }
 
         rewind($stream);
@@ -156,13 +160,13 @@ class RegisterExport
         foreach ($items as $row) {
             $details = json_decode($row->details ?? '{}', true) ?: [];
             foreach (array_keys($details) as $key) {
-                if (! in_array($key, ['extra', 'part'], true) && ! in_array($key, $extraKeys, true)) {
+                if (! in_array($key, $extraKeys, true)) {
                     $extraKeys[] = $key;
                 }
             }
         }
 
-        $escape = fn (string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+        $escape = fn (string $v): string => htmlspecialchars(preg_match('/^[\s\x00]*[=+@-]/u', $v) ? "'".$v : $v, ENT_QUOTES, 'UTF-8');
         $docNo = self::smrCode($area);
         $html = "\xEF\xBB\xBF".'<html><head><meta charset="utf-8"></head><body>';
         $html .= '<table border="1" cellspacing="0" cellpadding="4">';
@@ -188,7 +192,7 @@ class RegisterExport
             if ($area === 'Leave' || $area === 'Overview') {
                 $html .= '<td>'.$escape((string) ($row->until ?? '')).'</td>';
             }
-            $html .= '<td>'.$escape((string) $row->qty).'</td>';
+            $html .= '<td>'.$escape(self::displayQuantity($row)).'</td>';
             $html .= '<td>'.$escape((string) $row->status).'</td>';
             $html .= '<td>'.$escape((string) $row->name).'</td>';
             $html .= '<td>'.$escape((string) $row->created_at).'</td>';
@@ -310,7 +314,7 @@ class RegisterExport
                 mb_strimwidth((string) $row->area, 0, 16, ''),
                 mb_strimwidth((string) $row->title, 0, 42, '...'),
                 date('d.m.Y', strtotime((string) $row->day)),
-                number_format((int) $row->qty),
+                self::displayQuantity($row) === '' ? '' : number_format((int) $row->qty),
                 (string) $row->status,
                 mb_strimwidth((string) $row->name, 0, 20, '...'),
             ];
@@ -556,12 +560,13 @@ class RegisterExport
             ['Sr. No. / ERP ID', (string) $record->ref, 'Application Date', date('d-m-Y', strtotime((string) $record->created_at))],
             ['Employee Code', (string) ($details['employee_code'] ?? '-'), 'Employee Name', (string) $record->name],
             ['Department', (string) ($details['department'] ?? '-'), 'Designation', (string) ($details['designation'] ?? '-')],
-            ['Leave Type', (string) $record->title, 'Duration / Shift', (string) ($details['duration_type'] ?? 'Full')],
+            ['Leave Type', (string) $record->title, 'Duration / Shift', (string) ($details['duration_type'] ?? 'Full').' '.($details['shift_or_time'] ?? '')],
             ['From Date', date('d-m-Y', strtotime((string) $record->day)), 'To Date', $record->until ? date('d-m-Y', strtotime((string) $record->until)) : '-'],
             ['Total Days', (string) $record->qty, 'Emergency', (string) ($details['emergency'] ?? 'No')],
             ['Reliever / Handover', (string) ($details['handover_to'] ?? '-'), 'Expected Return', (string) ($details['expected_return'] ?? '-')],
             ['Contact Number', (string) ($details['contact_number'] ?? '-'), 'Emergency Contact', (string) ($details['emergency_contact'] ?? '-')],
-            ['Status', (string) $record->status, 'Decision Date', (string) $record->updated_at],
+            ['Status', (string) $record->status, 'Decision Date', (string) ($details['decision_at'] ?? '-')],
+            ['Decision by', (string) ($details['decision_by'] ?? '-'), 'Remarks', (string) ($details['decision_note'] ?? '-')],
         ];
 
         $colW = $w / 2;
@@ -626,6 +631,9 @@ class RegisterExport
             'Contingency Plan' => (string) ($details['contingency_plan'] ?? '-'),
             'Root Cause Analysis' => (string) ($details['root_cause'] ?? '-'),
             'Corrective Action Implemented' => (string) ($details['corrective_action'] ?? '-'),
+            'Item name and number' => (string) ($details['item_number'] ?? '-'),
+            'Implementation date' => (string) ($details['implementation_date'] ?? '-'),
+            'Effective date' => (string) ($details['effective_date'] ?? '-'),
             'Effectiveness Check of Closed Complaint' => (string) ($details['effectiveness_summary'] ?? '-'),
         ];
 

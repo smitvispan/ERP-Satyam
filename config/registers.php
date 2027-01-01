@@ -14,9 +14,10 @@ return [
     'Quality' => ['Inspection result', 'Batch', 'Inspector', 'Drawing number'],
     'Dispatch' => ['Part name', 'Customer', 'Invoice number', 'Vehicle', 'Destination', 'Driver name', 'Driver phone', 'Transporter'],
     'Returns' => ['Part name', 'Customer', 'Invoice number', 'Reason'],
-    'Complaints' => ['Subject', 'Customer', 'Batch', 'Assigned to', 'Due date', 'Contingency plan', 'Root cause', 'Corrective action', 'Effectiveness summary'],
+    'Complaints' => ['Subject', 'Customer', 'Batch', 'Assigned to', 'Due date', 'Contingency plan', 'Root cause', 'Corrective action', 'Effectiveness summary', 'Item number', 'Implementation date', 'Effective date'],
     'Maintenance' => ['Asset', 'Fault', 'Technician', 'Due date'],
     'Accounts' => ['Particulars', 'Ledger', 'Voucher number', 'Payment mode'],
-    'Leave' => ['Leave type', 'Handover to', 'Employee code', 'Department', 'Designation', 'Duration type', 'Emergency', 'Contact number', 'Emergency contact', 'Expected return'],
+    'Leave' => ['Leave type', 'Handover to', 'Employee code', 'Department', 'Designation', 'Duration type', 'Emergency', 'Contact number', 'Emergency contact', 'Expected return', 'Shift or time'],
     'Invoices' => ['Part name', 'Customer', 'Order reference', 'Unit price', 'Due date', 'Total'],
+    'Production Plans' => ['Part name', 'Customer', 'Material grade', 'Due date', 'Shift', 'Good casting weight'],
 ];

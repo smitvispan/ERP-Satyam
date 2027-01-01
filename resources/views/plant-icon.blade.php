@@ -11,6 +11,7 @@ $paths = [
 'Receipts'=>'M5 4h14v17H5zM9 2h6v5H9zM8 13l3 3 5-5',
 'Stock In'=>'M12 2v13m-5-5 5 5 5-5M4 14v7h16v-7',
 'Stock Out'=>'M12 15V2m-5 5 5-5 5 5M4 14v7h16v-7',
+'Production Plans'=>'M4 4h16v16H4zM4 9h16M9 9v11',
 'Foundry'=>'M12 22C2 22 3 12 7 8l2 4Q13 7 11 2Q25 13 17 20Q15 22 12 22ZM9 21q-2-3 3-7 5 6 1 8',
 'Machining'=>'M9 3h6l1 3 3-1 3 5-3 2 3 2-3 5-3-1-1 3H9l-1-3-3 1-3-5 3-2-3-2 3-5 3 1zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
 'Quality'=>'M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM8 12l3 3 5-6',

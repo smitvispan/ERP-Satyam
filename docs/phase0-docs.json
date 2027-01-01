@@ -1,0 +1,4746 @@
+[
+ {
+  "id": 1,
+  "hits": [
+   "rev",
+   "report",
+   "revision",
+   "shift",
+   "date",
+   "responsibility",
+   "required",
+   "reviewing",
+   "reviewed",
+   "responsibilities",
+   "approval",
+   "review",
+   "verified",
+   "shall",
+   "record",
+   "register",
+   "signature",
+   "inspection",
+   "calibration",
+   "approved",
+   "root cause"
+  ],
+  "codes": [],
+  "evidence": [
+   "takes over the responsibility for any required activity in information security. Details about the remote audit (i",
+   "it report. The responsibility for continuous effective operation of the management system always rests solely with",
+   "the audit team shall see and review the following objective evidences. To confirm, the corresponding revi",
+   "IVE ( S ) WITH RESPONSIBILITY FOR OCCUPATIONAL HEALTH AND SAFETY ; IF NECESSARY : DOCUMENTATION OF JUSTIFICATION I",
+   "e organization shall perform a root cause analysis for any nonconformity and define adequate corrective a",
+   "ctions. Root cause analysis, corrective actions including action plan for implementation and - if appli"
+  ]
+ },
+ {
+  "id": 2,
+  "hits": [
+   "report",
+   "rev",
+   "revision",
+   "shift",
+   "date",
+   "responsibility",
+   "required",
+   "reviewing",
+   "reviewed",
+   "responsibilities",
+   "approval",
+   "review",
+   "shall",
+   "record",
+   "register",
+   "signature",
+   "inspection",
+   "rejection",
+   "calibration",
+   "root cause",
+   "approved",
+   "verified",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "takes over the responsibility for any required activity in information security. A00F207e - Audit report-2 Rev. 14",
+   "it report. The responsibility for continuous effective operation of the management system always rests solely with",
+   "the audit team shall see and review the following objective evidences. To confirm, the corresponding revi",
+   "BLE WITH LEGAL RESPONSIBILITY FOR OCCUPATIONAL HEALTH AND SAFETY NAME : FUNCTION : ☐ HAS BEEN INTERVIEWED IN THE A",
+   "SENTATIVE WITH RESPONSIBILITY FOR OCCUPATIONAL HEALTH AND SAFETY NAME : FUNCTION : ☐ HAS BEEN INTERVIEWED IN THE A",
+   "IVE ( S ) WITH RESPONSIBILITY FOR OCCUPATIONAL HEALTH AND SAFETY ; IF NECESSARY : DOCUMENTATION OF JUSTIFICATION I"
+  ]
+ },
+ {
+  "id": 290,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 302,
+  "hits": [
+   "date",
+   "report",
+   "rev",
+   "inspection",
+   "dispatch",
+   "root cause",
+   "corrective action",
+   "training",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "uring process. Root Cause Analysis : During sand mould preparation, it was observed that while stripping the m",
+   "ts. Comments : Prepared By :- Rameshbhai Solanki Approved by :- Jaykishan Dave"
+  ]
+ },
+ {
+  "id": 308,
+  "hits": [
+   "inspection",
+   "report",
+   "root cause"
+  ],
+  "codes": [],
+  "evidence": [
+   "bh 3'9 6 rr.t- Root Cause Analysis & Correction:- Corective Action:- CAPA &eXrl, \"J . (sHoP) {ccept Rework I n"
+  ]
+ },
+ {
+  "id": 309,
+  "hits": [
+   "corrective action",
+   "must",
+   "inspection",
+   "rev",
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "root cause"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   ": Locating pin must be inserted and verifed after drilling the first hole. => supervisor instructed to p",
+   "ifted outward. Prepared By :- Dharmeshbhai Rathod Approved by :- Jaykishan Dave Contingency Plan : => All body ",
+   "and inspected. Root Cause Analysis : => During the drilling operation, the fixture was not properely fixed usi"
+  ]
+ },
+ {
+  "id": 311,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 312,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 319,
+  "hits": [
+   "inspection",
+   "prepared by",
+   "approved",
+   "root cause",
+   "corrective action",
+   "date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "ion Comments : Prepared By :- Vishalbhai Jenjeriya Approved by :- Jaykishan Dave Customer Name Kipra Electrical",
+   "rigation done. Root Cause Analysis : Due to a mistake by Drilling operator during the dilling operation, one h"
+  ]
+ },
+ {
+  "id": 322,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "rev",
+   "corrective action"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "size/undersize Prepared By :- Rameshbhai Solanki Approved by :- Jaykishan Dave Contingency Plan : Production st",
+   "rantine area). Root Cause Analysis : Before the complaint, the central core was made on a plate and then shift"
+  ]
+ },
+ {
+  "id": 327,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 333,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "dispatch",
+   "root cause",
+   "rev",
+   "corrective action",
+   "must",
+   "training",
+   "inspection",
+   "effective date"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Found Undesize Prepared By :- Dharmeshbhai Rathod Approved by :- Jaykishan Dave Contingency Plan : => All name ",
+   "n was defined. Root Cause Analysis : => During the drilling operation, the fixture was not properely fixed usi",
+   ": Locating pin must be inserted and verifed after drilling the first hole. => Operator training counduct"
+  ]
+ },
+ {
+  "id": 344,
+  "hits": [
+   "corrective action",
+   "inspection",
+   "reviewed",
+   "approval",
+   "rev",
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "dispatch",
+   "root cause"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "ed in all body Prepared By :- Dharmeshbhai Rathod Approved by :- Jaykishan Dave Contingency Plan : => Affected ",
+   "ith OK parts . Root Cause Analysis : => Improper control of mould condition and rib thickness during productio"
+  ]
+ },
+ {
+  "id": 369,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "inspection",
+   "dispatch",
+   "root cause",
+   "rev",
+   "corrective action",
+   "reviewed",
+   "approval"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "ok with M-seal Prepared By :- Dharmeshbhai Rathod Approved by :- Jaykishan Dave Contingency Plan : => Affected ",
+   "ith OK parts . Root Cause Analysis : => Improper control of mould condition and rib thickness during productio"
+  ]
+ },
+ {
+  "id": 372,
+  "hits": [
+   "date",
+   "report",
+   "rev",
+   "prepared by",
+   "approved",
+   "inspection",
+   "approval",
+   "root cause",
+   "corrective action",
+   "training",
+   "required",
+   "verified"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "t: 01/12.12.22 Prepared By :- Dharmeshbhai Ratjod Approved by :- Jaykishan Dave Comments : Issue : Housing foot",
+   " the customer. Root Cause Analysis : The root cause of the issue was identified as operator error, where one d",
+   "completing all required holes, and the impact of missing holes on fitment, function, and customer satisfacti"
+  ]
+ },
+ {
+  "id": 385,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 386,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 394,
+  "hits": [
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   "Prepared By :- Approved By :- SATYAM METALS Means Quality Do Don’t"
+  ]
+ },
+ {
+  "id": 409,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 411,
+  "hits": [
+   "training",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   "ation of CA/PA Approved By:-Himanshu Garsondiya"
+  ]
+ },
+ {
+  "id": 416,
+  "hits": [
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "department",
+   "date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- Dhaval Parmar Approved by :- Jaykishan Dave Comments : Customer Name DOL Motor It",
+   "assembly line. Root Cause Analysis : Root cause analysis identified that The defect occurred due to improper c"
+  ]
+ },
+ {
+  "id": 423,
+  "hits": [
+   "approved",
+   "prepared by"
+  ],
+  "codes": [],
+  "evidence": [
+   "Approved By :- SATYAM METALS Means Quality Do Don’t Prepared By :-"
+  ]
+ },
+ {
+  "id": 428,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 430,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "department",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "ng finish poor Prepared By :- Dharmeshbhai Approved by :- Jaykishan Dave Contingency Plan : A quality alert has",
+   "assembly line. Root Cause Analysis : Root cause analysis identified that The defect occurred due to improper c"
+  ]
+ },
+ {
+  "id": 432,
+  "hits": [
+   "approved",
+   "prepared by"
+  ],
+  "codes": [],
+  "evidence": [
+   "Approved By :- SATYAM METALS Means Quality Do Don’t Prepared By :-"
+  ]
+ },
+ {
+  "id": 440,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 448,
+  "hits": [
+   "rev",
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "department",
+   "approval",
+   "dispatch",
+   "date",
+   "report"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "sting Observed Prepared By :- Jaydeepbhai Approved by :- Jaykishan Dave Contingency Plan : A quality alert has ",
+   "embly process. Root Cause Analysis : The investigation concluded that the defect originated from insufficient "
+  ]
+ },
+ {
+  "id": 450,
+  "hits": [
+   "approved",
+   "prepared by"
+  ],
+  "codes": [],
+  "evidence": [
+   "Approved By :- SATYAM METALS Means Quality Do Don’t Prepared By :-"
+  ]
+ },
+ {
+  "id": 452,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 456,
+  "hits": [
+   "date",
+   "training",
+   "quantity",
+   "dispatch",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3"
+  ]
+ },
+ {
+  "id": 459,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "ken SF Housing Prepared By :- Rameshbhai Approved by :- Jaykishan Dave Contingency Plan : Immediately inform op",
+   "ate tightening Root Cause Analysis : The issue was generated due to improper alignment and tightening of the c"
+  ]
+ },
+ {
+  "id": 462,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "inspection",
+   "dispatch",
+   "root cause",
+   "corrective action",
+   "approval",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "excess grinded Prepared By :- DharmeshBhai Approved by :- Jaykishan Dave Contingency Plan : Immediately inform ",
+   "ng production. Root Cause Analysis : The nonconformance occurred due to improper alignment and inadequate tigh"
+  ]
+ },
+ {
+  "id": 464,
+  "hits": [
+   "approved",
+   "prepared by"
+  ],
+  "codes": [],
+  "evidence": [
+   "Approved By :- SATYAM METALS Means Quality Do Don’t Prepared By :-"
+  ]
+ },
+ {
+  "id": 470,
+  "hits": [
+   "date",
+   "training",
+   "quantity",
+   "dispatch",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3"
+  ]
+ },
+ {
+  "id": 477,
+  "hits": [
+   "rev",
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "training",
+   "department",
+   "approval",
+   "date",
+   "report"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "ar fins & Foot Prepared By :- Rameshbhai Approved by :- Jaykishan Dave Contingency Plan : A quality alert has b",
+   "assembly line. Root Cause Analysis : Root cause analysis revealed that the defect was caused by insufficient c"
+  ]
+ },
+ {
+  "id": 489,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 491,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "inspection",
+   "must",
+   "root cause",
+   "corrective action",
+   "training",
+   "department",
+   "approval",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "te fixing area Prepared By :- DharmeshBhai Approved by :- Jaykishan Dave Contingency Plan : Immediate inspectio",
+   "ected housings must be reworked by performing appropriate grinding in the nameplate fixing area, and a 1",
+   " the customer. Root Cause Analysis : The root cause analysis revealed that the defect occurred due to lack of "
+  ]
+ },
+ {
+  "id": 493,
+  "hits": [
+   "approved",
+   "prepared by"
+  ],
+  "codes": [],
+  "evidence": [
+   "Approved By :- SATYAM METALS Means Quality Do Don’t Prepared By :-"
+  ]
+ },
+ {
+  "id": 495,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 500,
+  "hits": [
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "department",
+   "date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- Dhaval Parmar Approved by :- Jaykishan Dave Comments : Customer Name KIPRA Item N",
+   "assembly line. Root Cause Analysis : Root cause analysis identified that The defect occurred due to improper c"
+  ]
+ },
+ {
+  "id": 502,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "training",
+   "quantity"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-2 Batch No-3 3) Effectivness Verification of CA/PA Bat"
+  ]
+ },
+ {
+  "id": 507,
+  "hits": [
+   "date",
+   "report",
+   "prepared by",
+   "approved",
+   "inspection",
+   "reviewed",
+   "dispatch",
+   "root cause",
+   "review",
+   "corrective action",
+   "required",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "n No. Missing. Prepared By :- DharmeshBhai Approved by :- Jaykishan Dave Contingency Plan : Upon receipt of the",
+   "g or shipment. Root Cause Analysis : During a review of the manufacturing process, it was found that the affec",
+   "tified and the required Supplier Identification Number was marked on the components as per specification. As"
+  ]
+ },
+ {
+  "id": 511,
+  "hits": [
+   "prepared by",
+   "approved",
+   "inspection",
+   "dispatch",
+   "verified",
+   "root cause",
+   "corrective action",
+   "training",
+   "department",
+   "date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- VishalBhai Approved by :- Jaykishan Dave Comments : Customer Name DOL Motor Item ",
+   " the customer. Root Cause Analysis : Investigation confirmed that the issue occurred due to an operator oversi"
+  ]
+ },
+ {
+  "id": 515,
+  "hits": [
+   "date",
+   "quantity",
+   "dispatch",
+   "training",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-2 Batch No-3"
+  ]
+ },
+ {
+  "id": 517,
+  "hits": [
+   "date",
+   "report",
+   "rev",
+   "required",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "training",
+   "department",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "plaint and the required surface finish standards. Discussions were conducted with teams from moulding, melti",
+   "y performance. Root Cause Analysis : Investigation findings indicate that the issue originated due to improper",
+   "andard quality Prepared By :- RameshBhai Approved by :- Jaykishan Dave Comments :"
+  ]
+ },
+ {
+  "id": 524,
+  "hits": [
+   "date",
+   "quantity",
+   "dispatch",
+   "training",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-3"
+  ]
+ },
+ {
+  "id": 526,
+  "hits": [
+   "prepared by",
+   "approved",
+   "dispatch",
+   "inspection",
+   "report",
+   "review",
+   "root cause",
+   "corrective action",
+   "verified",
+   "calibration",
+   "date",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- VishalBhai Approved by :- Jaykishan Dave Comments : Customer Name Bharat Bijlee L",
+   " confirmation. Root Cause Analysis : The variation in the seat diameter occurred primarily due to improper mac"
+  ]
+ },
+ {
+  "id": 530,
+  "hits": [
+   "prepared by",
+   "approved",
+   "date",
+   "report",
+   "rev",
+   "inspection",
+   "department",
+   "root cause",
+   "required",
+   "corrective action",
+   "training"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- Dharmeshbhai Ratjod Approved by :- Jaykishan Dave Item Name & No. 90 frame B3 hou",
+   " the customer. Root Cause Analysis : The root cause of the issue was identified as operator oversight, where o",
+   " to ensure all required drilling holes were completed before part release. Corrective Action Implemented : T",
+   "completing all required holes and the impact of missing holes on product fitment, functionality, and custome"
+  ]
+ },
+ {
+  "id": 532,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 536,
+  "hits": [
+   "prepared by",
+   "approved",
+   "date",
+   "report",
+   "rev",
+   "dispatch",
+   "inspection",
+   "drawing",
+   "root cause",
+   "required",
+   "corrective action",
+   "training"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- Vishal Bhai Approved by :- Jaykishan Dave Comments : Item Name & No. B5 BODY 280S",
+   " for dispatch. Root Cause Analysis : The root cause of the issue was that the drill machine operator misunders",
+   "instead of the required eight holes on the DE side. The mistake was not identified during the final inspecti"
+  ]
+ },
+ {
+  "id": 541,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 545,
+  "hits": [
+   "prepared by",
+   "approved",
+   "date",
+   "report",
+   "rev",
+   "drawing",
+   "inspection",
+   "dispatch",
+   "root cause",
+   "required",
+   "corrective action",
+   "reviewed"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- Visnu Bhai Approved by :- Jaykishan Dave Comments : Item Name & No. MJ 160 TTB/V1",
+   " the customer. Root Cause Analysis : The flatness deviation occurred due to machining-induced stress and impro",
+   "o maintain the required flatness tolerance of 0.080 mm. Corrective Action Implemented : The machining proces"
+  ]
+ },
+ {
+  "id": 549,
+  "hits": [
+   "prepared by",
+   "approved",
+   "date",
+   "report",
+   "rev",
+   "inspection",
+   "dispatch",
+   "root cause",
+   "corrective action",
+   "training",
+   "department"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- Dharmesh Bhai Approved by :- Jaykishan Dave Comments : Item Name & No. 132 LB3 Da",
+   "o the customer Root Cause Analysis : Investigation findings indicate that the issue originated due to improper"
+  ]
+ },
+ {
+  "id": 551,
+  "hits": [
+   "approved",
+   "prepared by"
+  ],
+  "codes": [],
+  "evidence": [
+   "Approved By :- SATYAM METALS Means Quality Do Don’t Prepared By :-"
+  ]
+ },
+ {
+  "id": 553,
+  "hits": [
+   "approved",
+   "dispatch",
+   "date",
+   "quantity",
+   "training"
+  ],
+  "codes": [],
+  "evidence": [
+   "Jaykishan Dave Approved By:-Himanshu Garsondiya Batch No-1 Batch No-2 Batch No-3 Dispatch Date 3) Effectivness "
+  ]
+ },
+ {
+  "id": 560,
+  "hits": [
+   "inspection",
+   "dispatch",
+   "root cause",
+   "corrective action",
+   "rev",
+   "date",
+   "report",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   " the customer. Root Cause Analysis : The investigation revealed that paint residue remained on the spigot loca",
+   "ricals Pvt.Ltd Prepared By :- Dharmesh Bhai Approved by :- Jaykishan Dave Comments :"
+  ]
+ },
+ {
+  "id": 564,
+  "hits": [
+   "dispatch",
+   "inspection",
+   "verified",
+   "approved",
+   "root cause",
+   "required",
+   "corrective action",
+   "reviewed",
+   "rev",
+   "date",
+   "report",
+   "prepared by"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   " of the issue. Root Cause Analysis : During the machining process, the lathe tool was coming into contact with",
+   "to achieve the required surface condition, which led to grinder marks being observed on the NDE side of the ",
+   "irmed that the required surface finish and dimensional accuracy are achieved by using a different machining ",
+   "eration is not required and has been eliminated from the process. The machining process has been standardize",
+   "orks Pvt. Ltd. Prepared By :- Dharmesh Bhai Approved by :- Jaykishan Dave Comments :"
+  ]
+ },
+ {
+  "id": 569,
+  "hits": [
+   "required",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "rev",
+   "date",
+   "report",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "ng stator bore required 249.96/250.04 mm and observed 249.95/249.97 mm Contingency Plan : A 100% inspection ",
+   " the customer. Root Cause Analysis : The machining process was set to maintain the bore dimension at the nomin",
+   "ricals Pvt.Ltd Prepared By :- Vishal Bhai Approved by :- Jaykishan Dave Comments :"
+  ]
+ },
+ {
+  "id": 571,
+  "hits": [
+   "date",
+   "training",
+   "required",
+   "quantity",
+   "dispatch",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   "ng stator bore required 249.96/250.04 mm and observed 249.95/249.97 mm. Quantity Dispatch Quantity Affected ",
+   " Dispatch Date Approved By:-Himanshu Garsondiya"
+  ]
+ },
+ {
+  "id": 574,
+  "hits": [
+   "prepared by",
+   "approved",
+   "date",
+   "report",
+   "rev",
+   "inspection",
+   "rejection",
+   "dispatch",
+   "root cause",
+   "corrective action"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :- Dhaval Bhai Approved by :- Jaykishan Dave Comments : Item Name & No. 200 LRH Date",
+   " for dispatch. Root Cause Analysis : A detailed investigation of the manufacturing process revealed that the d"
+  ]
+ },
+ {
+  "id": 579,
+  "hits": [
+   "prepared by",
+   "approved",
+   "inspection",
+   "root cause",
+   "corrective action",
+   "training",
+   "department",
+   "approval",
+   "date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By :-Jaydeep Parmar Approved by :- Jaykishan Dave Comments : Customer Name DOL Motor It",
+   "embly process. Root Cause Analysis : The root cause analysis concluded that the defect was caused by inadequat"
+  ]
+ },
+ {
+  "id": 587,
+  "hits": [
+   "date",
+   "training",
+   "quantity",
+   "dispatch",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": [
+   " Dispatch Date Approved By:-Himanshu Garsondiya"
+  ]
+ },
+ {
+  "id": 590,
+  "hits": [
+   "prepared by",
+   "approved",
+   "root cause",
+   "corrective action",
+   "date",
+   "effective date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/08"
+  ],
+  "evidence": [
+   "Prepared By Approved by Contengacy Plan : Root Cause Analysis : Corrective Action Suggested : Date Of Implem"
+  ]
+ },
+ {
+  "id": 608,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 619,
+  "hits": [
+   "department",
+   "signature",
+   "reviews",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 620,
+  "hits": [
+   "date",
+   "quantity",
+   "approved",
+   "shift",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 621,
+  "hits": [
+   "date",
+   "quantity",
+   "approved",
+   "shift",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 622,
+  "hits": [
+   "required",
+   "register",
+   "leave",
+   "record",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 623,
+  "hits": [
+   "date",
+   "approval",
+   "leave",
+   "register",
+   "approved",
+   "signature",
+   "record",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 624,
+  "hits": [
+   "report",
+   "date",
+   "required",
+   "signature",
+   "record",
+   "corrective action",
+   "register",
+   "leave",
+   "training",
+   "must",
+   "department",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 625,
+  "hits": [
+   "department",
+   "approved",
+   "date",
+   "rev",
+   "training",
+   "leave",
+   "register",
+   "record",
+   "report",
+   "signature",
+   "shall",
+   "employee code",
+   "required",
+   "review",
+   "approval",
+   "shift",
+   "responsibility",
+   "prepared by",
+   "checked by",
+   "approving",
+   "must",
+   "responsibilities",
+   "signatures",
+   "revision",
+   "verified"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 626,
+  "hits": [
+   "report",
+   "training",
+   "department",
+   "date",
+   "responsibility",
+   "leave"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 627,
+  "hits": [
+   "effective date",
+   "revision",
+   "date",
+   "leave",
+   "training",
+   "department",
+   "authorised",
+   "signature",
+   "reviews",
+   "shall",
+   "register",
+   "record",
+   "shift",
+   "report",
+   "review",
+   "required",
+   "approvals",
+   "approval",
+   "must",
+   "approved",
+   "responsibility",
+   "drawing",
+   "rejection",
+   "corrective action",
+   "reviewed",
+   "dispatch",
+   "reviewing",
+   "inspection",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 628,
+  "hits": [
+   "date",
+   "shift",
+   "approval",
+   "approved",
+   "department",
+   "inspection",
+   "training",
+   "register",
+   "record",
+   "leave",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 629,
+  "hits": [
+   "date",
+   "corrective action",
+   "reviews",
+   "record",
+   "review",
+   "prepared by",
+   "shall",
+   "required",
+   "report",
+   "reviewed",
+   "leave",
+   "quantity",
+   "responsibilities",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 630,
+  "hits": [
+   "date",
+   "required",
+   "report",
+   "quantity",
+   "prepared by",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 631,
+  "hits": [
+   "date",
+   "corrective action",
+   "training",
+   "record",
+   "register",
+   "report",
+   "must",
+   "prepared by",
+   "review",
+   "responsibility",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 633,
+  "hits": [
+   "leave",
+   "date",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 634,
+  "hits": [
+   "leave",
+   "date",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 635,
+  "hits": [
+   "leave",
+   "date",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 636,
+  "hits": [
+   "leave",
+   "date",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 637,
+  "hits": [
+   "required",
+   "register",
+   "department",
+   "record",
+   "report",
+   "training",
+   "leave",
+   "revision",
+   "signature",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 638,
+  "hits": [
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 639,
+  "hits": [
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 640,
+  "hits": [
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 641,
+  "hits": [
+   "department",
+   "responsibilities",
+   "report",
+   "shall",
+   "training",
+   "approval",
+   "register",
+   "required",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 642,
+  "hits": [
+   "department",
+   "responsibilities",
+   "report",
+   "shall",
+   "training",
+   "approval",
+   "register",
+   "required",
+   "review",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 643,
+  "hits": [
+   "report",
+   "date",
+   "required",
+   "signature",
+   "record",
+   "corrective action",
+   "register",
+   "leave",
+   "training",
+   "must",
+   "department",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 645,
+  "hits": [
+   "quantity",
+   "leave",
+   "required",
+   "training",
+   "date",
+   "signature",
+   "department",
+   "shall",
+   "shift",
+   "approval",
+   "authorised",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 646,
+  "hits": [
+   "date",
+   "training",
+   "required",
+   "signature",
+   "approval",
+   "approved",
+   "department",
+   "revision"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 647,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 649,
+  "hits": [
+   "report",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 650,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 651,
+  "hits": [
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 652,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 653,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 654,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 655,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 656,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 657,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 658,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 659,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 660,
+  "hits": [
+   "date",
+   "dispatch",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "register",
+   "rejection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 661,
+  "hits": [
+   "date",
+   "dispatch",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "register",
+   "rejection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 662,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 663,
+  "hits": [
+   "date",
+   "department",
+   "verified",
+   "checked by",
+   "shall",
+   "signature",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 664,
+  "hits": [
+   "date",
+   "department",
+   "verified",
+   "checked by",
+   "shall",
+   "signature",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 665,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 666,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 667,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 668,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 669,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "responsibility",
+   "rejection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 670,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 671,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 672,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection",
+   "quantity"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 673,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 674,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "responsibility",
+   "rejection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 675,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection",
+   "rejection",
+   "report",
+   "dispatch"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 676,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection",
+   "quantity"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 677,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "leave",
+   "responsibility",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 678,
+  "hits": [
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 679,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection",
+   "quantity"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 680,
+  "hits": [
+   "date",
+   "dispatch",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "register",
+   "rejection",
+   "report",
+   "calibration",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 681,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 682,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 683,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "responsibility"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 684,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection",
+   "report",
+   "rejection",
+   "dispatch"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 685,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 686,
+  "hits": [
+   "date",
+   "department",
+   "shall",
+   "required",
+   "must",
+   "responsibilities",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 687,
+  "hits": [
+   "date",
+   "department",
+   "verified",
+   "checked by",
+   "shall",
+   "signature",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 688,
+  "hits": [
+   "date",
+   "leave",
+   "prepared by",
+   "signature",
+   "department",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 689,
+  "hits": [
+   "training",
+   "responsibilities",
+   "required",
+   "date",
+   "approval",
+   "approved",
+   "signature",
+   "revision"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 691,
+  "hits": [
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 692,
+  "hits": [
+   "review",
+   "record",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 693,
+  "hits": [
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 696,
+  "hits": [
+   "report",
+   "date",
+   "shift",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 697,
+  "hits": [
+   "department",
+   "report",
+   "date",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 698,
+  "hits": [
+   "report",
+   "date",
+   "shift",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 699,
+  "hits": [
+   "report",
+   "date",
+   "shift",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 702,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 703,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 705,
+  "hits": [
+   "report",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 706,
+  "hits": [
+   "date",
+   "department",
+   "inspection",
+   "report",
+   "calibration"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 707,
+  "hits": [
+   "training",
+   "department",
+   "date",
+   "revision"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 708,
+  "hits": [
+   "training",
+   "department",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 709,
+  "hits": [
+   "responsibilities",
+   "review",
+   "inspection",
+   "corrective action",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 710,
+  "hits": [
+   "responsibilities",
+   "review",
+   "inspection",
+   "corrective action",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 711,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 712,
+  "hits": [
+   "review",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 713,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 714,
+  "hits": [
+   "date",
+   "leave",
+   "training",
+   "shall"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 715,
+  "hits": [
+   "required",
+   "date",
+   "shall",
+   "responsibility",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 716,
+  "hits": [
+   "training",
+   "must",
+   "revision"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 717,
+  "hits": [
+   "training",
+   "must"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 718,
+  "hits": [
+   "report",
+   "date",
+   "register",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 719,
+  "hits": [
+   "report",
+   "date",
+   "register"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 720,
+  "hits": [
+   "report",
+   "date",
+   "register"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 721,
+  "hits": [
+   "report",
+   "date",
+   "register",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 722,
+  "hits": [
+   "report",
+   "date",
+   "register",
+   "training",
+   "prepared by",
+   "corrective action"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 723,
+  "hits": [
+   "report",
+   "date",
+   "register",
+   "training",
+   "prepared by",
+   "corrective action"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 724,
+  "hits": [
+   "report",
+   "date",
+   "register",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 725,
+  "hits": [
+   "report",
+   "date",
+   "register",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 726,
+  "hits": [
+   "report",
+   "date",
+   "shift",
+   "register",
+   "leave",
+   "department",
+   "record",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 727,
+  "hits": [
+   "department",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 729,
+  "hits": [
+   "date",
+   "department",
+   "signatures",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 730,
+  "hits": [
+   "record",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 731,
+  "hits": [
+   "date",
+   "must",
+   "required",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 734,
+  "hits": [
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 737,
+  "hits": [
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 739,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 740,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 741,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 742,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 743,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 744,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 745,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 746,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 747,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 748,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 749,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 750,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 751,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 752,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 753,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 754,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 755,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 756,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 757,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 758,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 759,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 760,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 761,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 762,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 763,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 764,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 765,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 766,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 767,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 768,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 769,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 770,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 771,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 772,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 773,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 774,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 775,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 776,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 777,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 778,
+  "hits": [
+   "employee code",
+   "signature",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 779,
+  "hits": [
+   "department",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 780,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 783,
+  "hits": [
+   "department",
+   "signature",
+   "date",
+   "revision"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 786,
+  "hits": [
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 787,
+  "hits": [
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 788,
+  "hits": [
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 789,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 790,
+  "hits": [
+   "date",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 795,
+  "hits": [
+   "date",
+   "required",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 797,
+  "hits": [
+   "record",
+   "date",
+   "report",
+   "required",
+   "review",
+   "authorised",
+   "approved",
+   "reviewed",
+   "shall",
+   "revision",
+   "must",
+   "quantity",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 799,
+  "hits": [
+   "approval",
+   "required",
+   "shall",
+   "date",
+   "training",
+   "register",
+   "signature",
+   "authorised",
+   "verified",
+   "authorising",
+   "report",
+   "inspection",
+   "must",
+   "authorise",
+   "approved",
+   "reviewed",
+   "review",
+   "responsibility",
+   "record",
+   "approve"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 802,
+  "hits": [
+   "report",
+   "date",
+   "prepared by",
+   "department",
+   "dispatch",
+   "record",
+   "review",
+   "approved",
+   "verified",
+   "register",
+   "inspection",
+   "checked by"
+  ],
+  "codes": [
+   "SMR NO 39"
+  ],
+  "evidence": []
+ },
+ {
+  "id": 803,
+  "hits": [
+   "report",
+   "department",
+   "dispatch",
+   "record",
+   "review",
+   "approved",
+   "verified",
+   "date",
+   "register",
+   "inspection",
+   "prepared by",
+   "checked by"
+  ],
+  "codes": [
+   "SMR NO 39",
+   "SMR Review 2"
+  ],
+  "evidence": []
+ },
+ {
+  "id": 804,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 806,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 807,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 808,
+  "hits": [
+   "report",
+   "date",
+   "root cause",
+   "signature",
+   "corrective action"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 809,
+  "hits": [
+   "report",
+   "date",
+   "root cause",
+   "signature",
+   "corrective action"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 810,
+  "hits": [
+   "report",
+   "date",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 812,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 813,
+  "hits": [
+   "report",
+   "date",
+   "record",
+   "signature",
+   "corrective action",
+   "register",
+   "leave",
+   "training",
+   "must",
+   "department",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 815,
+  "hits": [
+   "report",
+   "date",
+   "record",
+   "signature",
+   "corrective action",
+   "register",
+   "leave",
+   "training",
+   "must",
+   "department",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 817,
+  "hits": [
+   "report",
+   "date",
+   "required",
+   "signature",
+   "record",
+   "corrective action",
+   "register",
+   "leave",
+   "training",
+   "must",
+   "department",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 819,
+  "hits": [
+   "shift",
+   "responsibilities",
+   "approved",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 820,
+  "hits": [
+   "shift",
+   "responsibilities",
+   "approved",
+   "date",
+   "training",
+   "department",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 821,
+  "hits": [
+   "responsibilities",
+   "report",
+   "responsibility",
+   "review",
+   "training",
+   "must",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 822,
+  "hits": [
+   "revision"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 823,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 827,
+  "hits": [
+   "date",
+   "leave"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 829,
+  "hits": [
+   "leave",
+   "department",
+   "employee code",
+   "signature",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 834,
+  "hits": [
+   "date",
+   "inspection",
+   "review",
+   "required",
+   "drawing",
+   "approval",
+   "dispatch",
+   "prepared by",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 835,
+  "hits": [
+   "date",
+   "review",
+   "training",
+   "required",
+   "department",
+   "revision"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 836,
+  "hits": [
+   "date",
+   "review",
+   "training",
+   "required",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 837,
+  "hits": [
+   "review",
+   "date",
+   "reviews",
+   "training",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 838,
+  "hits": [
+   "date",
+   "record",
+   "effective date",
+   "review",
+   "responsibility"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 839,
+  "hits": [
+   "date",
+   "department",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 840,
+  "hits": [
+   "date",
+   "department",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 841,
+  "hits": [
+   "review",
+   "date",
+   "department",
+   "report",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 842,
+  "hits": [
+   "date",
+   "department",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 843,
+  "hits": [
+   "date",
+   "department",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 844,
+  "hits": [
+   "date",
+   "department",
+   "register",
+   "report",
+   "inspection",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 845,
+  "hits": [
+   "date",
+   "department",
+   "register"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 846,
+  "hits": [
+   "review",
+   "date",
+   "department",
+   "report",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 847,
+  "hits": [
+   "date",
+   "inspection",
+   "review",
+   "dispatch",
+   "shall",
+   "calibration",
+   "drawing",
+   "report",
+   "quantity",
+   "required",
+   "signature",
+   "reviewed",
+   "prepared by"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 848,
+  "hits": [
+   "date",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 849,
+  "hits": [
+   "record",
+   "effective date",
+   "date",
+   "review",
+   "responsibility"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 850,
+  "hits": [
+   "shall"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 851,
+  "hits": [
+   "date",
+   "department",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 853,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 854,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 855,
+  "hits": [
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 856,
+  "hits": [
+   "department",
+   "shift",
+   "leave",
+   "register",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 862,
+  "hits": [
+   "signatur"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 865,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 866,
+  "hits": [
+   "shift",
+   "register",
+   "record",
+   "leave",
+   "report",
+   "shall",
+   "review",
+   "required",
+   "department",
+   "approvals",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 867,
+  "hits": [
+   "responsibility",
+   "required",
+   "date",
+   "review",
+   "approved",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 868,
+  "hits": [
+   "required",
+   "date",
+   "record",
+   "must",
+   "department",
+   "review",
+   "reviewing",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 869,
+  "hits": [
+   "record",
+   "department",
+   "responsibility",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 870,
+  "hits": [
+   "department",
+   "effective date",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 871,
+  "hits": [
+   "responsibility",
+   "responsibilities",
+   "training",
+   "date",
+   "must",
+   "required",
+   "review",
+   "approved",
+   "shift",
+   "approve",
+   "report",
+   "record",
+   "approval",
+   "dispatch",
+   "department",
+   "reviewed",
+   "reviews"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 872,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 873,
+  "hits": [
+   "responsibility",
+   "review",
+   "shall",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 874,
+  "hits": [
+   "report",
+   "shall",
+   "must",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 875,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 876,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 877,
+  "hits": [
+   "responsibility",
+   "shall",
+   "report",
+   "department",
+   "training",
+   "signatures"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 878,
+  "hits": [
+   "shift",
+   "register",
+   "department",
+   "leave",
+   "report",
+   "approvals",
+   "must",
+   "approval",
+   "required",
+   "shall"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 879,
+  "hits": [
+   "leave",
+   "shall",
+   "date",
+   "approved",
+   "department",
+   "required",
+   "approval",
+   "report",
+   "checked by"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 880,
+  "hits": [
+   "leave",
+   "approval",
+   "must",
+   "shall",
+   "required",
+   "department",
+   "record",
+   "approved",
+   "date",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 881,
+  "hits": [
+   "effective date",
+   "approved",
+   "approval",
+   "approvals",
+   "shall",
+   "department",
+   "rejection",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 882,
+  "hits": [
+   "effective date",
+   "shall",
+   "department",
+   "record",
+   "date",
+   "required",
+   "register",
+   "report",
+   "corrective action",
+   "training",
+   "signature",
+   "responsibility"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 883,
+  "hits": [
+   "record",
+   "review"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 884,
+  "hits": [
+   "review",
+   "record",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 885,
+  "hits": [
+   "department",
+   "date",
+   "prepared by",
+   "approved",
+   "checked by",
+   "responsibilities",
+   "must",
+   "review",
+   "reviewed",
+   "required",
+   "report",
+   "record",
+   "responsibility",
+   "reviews"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 886,
+  "hits": [
+   "shall",
+   "date",
+   "report",
+   "review",
+   "must",
+   "department",
+   "signature",
+   "record",
+   "required",
+   "responsibilities",
+   "training",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 887,
+  "hits": [
+   "shall",
+   "required",
+   "shift",
+   "must",
+   "register",
+   "approved",
+   "training",
+   "approval"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 888,
+  "hits": [
+   "training",
+   "leave",
+   "corrective action",
+   "responsibilities",
+   "date",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 889,
+  "hits": [
+   "leave",
+   "must",
+   "department",
+   "date",
+   "shall",
+   "required",
+   "report",
+   "approval",
+   "record",
+   "training",
+   "approved",
+   "register",
+   "responsibility"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 890,
+  "hits": [
+   "department",
+   "leave",
+   "report",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 891,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 892,
+  "hits": [
+   "required",
+   "approval",
+   "approved",
+   "responsibilities",
+   "signature",
+   "date",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 893,
+  "hits": [
+   "effective date",
+   "revision",
+   "date",
+   "leave",
+   "training",
+   "department",
+   "authorised",
+   "signature",
+   "reviews",
+   "shall",
+   "register",
+   "record",
+   "shift",
+   "report",
+   "review",
+   "required",
+   "approvals",
+   "approval",
+   "must",
+   "approved",
+   "responsibility",
+   "drawing",
+   "rejection",
+   "corrective action",
+   "reviewed",
+   "dispatch",
+   "reviewing",
+   "inspection",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 894,
+  "hits": [
+   "effective date",
+   "revision",
+   "date",
+   "leave",
+   "training",
+   "department",
+   "authorised",
+   "signature",
+   "reviews",
+   "shall",
+   "register",
+   "record",
+   "shift",
+   "report",
+   "review",
+   "required",
+   "approvals",
+   "approval",
+   "must",
+   "approved",
+   "responsibility",
+   "drawing",
+   "rejection",
+   "corrective action",
+   "reviewed",
+   "dispatch",
+   "reviewing",
+   "inspection",
+   "responsibilities"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 896,
+  "hits": [
+   "leave",
+   "approved",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 897,
+  "hits": [
+   "date",
+   "department",
+   "signature",
+   "responsibility",
+   "training",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 898,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 900,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 905,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 908,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 912,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 913,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 914,
+  "hits": [
+   "register",
+   "prepared by",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 916,
+  "hits": [
+   "register"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 918,
+  "hits": [
+   "inspection",
+   "calibration"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 919,
+  "hits": [
+   "department",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 920,
+  "hits": [
+   "register",
+   "leave",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 921,
+  "hits": [
+   "signature",
+   "leave",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 923,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 925,
+  "hits": [
+   "date",
+   "leave",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 926,
+  "hits": [
+   "training",
+   "required",
+   "inspection",
+   "department",
+   "shall",
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 928,
+  "hits": [
+   "revision",
+   "date",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 930,
+  "hits": [
+   "department",
+   "shall",
+   "date",
+   "required",
+   "authorised",
+   "record",
+   "register",
+   "signature",
+   "approve"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 934,
+  "hits": [
+   "report",
+   "date",
+   "register",
+   "review",
+   "shift",
+   "record",
+   "required",
+   "training"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 935,
+  "hits": [
+   "leave"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 936,
+  "hits": [
+   "date",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 937,
+  "hits": [
+   "register",
+   "leave",
+   "report",
+   "record",
+   "signature",
+   "required",
+   "date"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 938,
+  "hits": [
+   "training",
+   "leave",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 939,
+  "hits": [
+   "training",
+   "leave",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 940,
+  "hits": [
+   "date",
+   "department",
+   "training",
+   "report"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 942,
+  "hits": [
+   "date",
+   "approval",
+   "leave",
+   "register",
+   "approved",
+   "signature",
+   "record",
+   "required"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 945,
+  "hits": [
+   "report",
+   "training",
+   "department",
+   "date",
+   "responsibility",
+   "leave"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 946,
+  "hits": [
+   "report",
+   "training",
+   "department",
+   "date",
+   "responsibility",
+   "leave"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 947,
+  "hits": [
+   "department",
+   "responsibility",
+   "training",
+   "required",
+   "prepared by",
+   "report",
+   "record",
+   "responsibilities",
+   "inspection",
+   "responsibiliy",
+   "responsibilitiesof",
+   "shift",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 948,
+  "hits": [
+   "department",
+   "date",
+   "review",
+   "training",
+   "reviewin",
+   "reviewi",
+   "reviewing",
+   "report",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 953,
+  "hits": [
+   "required",
+   "register",
+   "department",
+   "record",
+   "report",
+   "training",
+   "leave",
+   "revision",
+   "signature",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 956,
+  "hits": [
+   "required",
+   "date",
+   "shall",
+   "responsibility",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 957,
+  "hits": [
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 958,
+  "hits": [
+   "department",
+   "responsibilities",
+   "report",
+   "shall",
+   "training",
+   "approval",
+   "register",
+   "required",
+   "review",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 959,
+  "hits": [
+   "department",
+   "responsibilities",
+   "report",
+   "shall",
+   "training",
+   "approval",
+   "register",
+   "required",
+   "review",
+   "prepared by",
+   "approved"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 960,
+  "hits": [
+   "department",
+   "report",
+   "training",
+   "register",
+   "required",
+   "responsibilities",
+   "must",
+   "leave",
+   "signature",
+   "record",
+   "review",
+   "approval",
+   "inspection",
+   "dispatch"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 961,
+  "hits": [
+   "record",
+   "register",
+   "date",
+   "leave",
+   "training",
+   "department"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 962,
+  "hits": [
+   "record",
+   "register"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 963,
+  "hits": [
+   "date",
+   "department",
+   "record",
+   "leave",
+   "training",
+   "signature",
+   "revision",
+   "responsibility"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 964,
+  "hits": [
+   "leave",
+   "register",
+   "signature"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 967,
+  "hits": [
+   "required",
+   "register",
+   "leave",
+   "record",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 968,
+  "hits": [
+   "required",
+   "register",
+   "leave",
+   "record",
+   "inspection"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 969,
+  "hits": [
+   "leave",
+   "required",
+   "signature",
+   "date",
+   "shift"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 971,
+  "hits": [
+   "department",
+   "approved",
+   "date",
+   "rev",
+   "training",
+   "leave",
+   "register",
+   "record",
+   "report",
+   "signature",
+   "shall",
+   "employee code",
+   "required",
+   "review",
+   "approval",
+   "shift",
+   "responsibility",
+   "prepared by",
+   "checked by",
+   "approving",
+   "must",
+   "responsibilities",
+   "signatures",
+   "revision",
+   "verified"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 972,
+  "hits": [
+   "department",
+   "approved",
+   "date",
+   "rev",
+   "training",
+   "leave",
+   "register",
+   "record",
+   "report",
+   "signature",
+   "shall",
+   "employee code",
+   "required",
+   "review",
+   "approval",
+   "shift",
+   "responsibility",
+   "prepared by",
+   "checked by",
+   "approving",
+   "must",
+   "responsibilities",
+   "signatures",
+   "revision",
+   "verified"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 973,
+  "hits": [
+   "training",
+   "must",
+   "department",
+   "responsibility",
+   "responsibilities",
+   "reviewing",
+   "required",
+   "report",
+   "quantity",
+   "reviewed",
+   "review",
+   "date",
+   "shift",
+   "leave",
+   "corrective action",
+   "reviews",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 974,
+  "hits": [
+   "training",
+   "must",
+   "department",
+   "responsibility",
+   "responsibilities",
+   "reviewing",
+   "required",
+   "report",
+   "quantity",
+   "reviewed",
+   "review",
+   "date",
+   "shift",
+   "leave",
+   "corrective action",
+   "reviews",
+   "record"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 975,
+  "hits": [
+   "shall",
+   "required",
+   "approval"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 977,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 978,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 979,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 980,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 985,
+  "hits": [
+   "dispatch",
+   "register",
+   "leave",
+   "date",
+   "shift",
+   "signature",
+   "drawing",
+   "revision",
+   "must",
+   "record",
+   "report",
+   "required",
+   "approvals"
+  ],
+  "codes": [],
+  "evidence": [
+   "nalignedString must have positive length\");return Ii(e,r,0)}function Fi(e){var r=e._R(4);var t=[];for(va",
+   "r(\"Text length must not exceed 32767 characters\");if(a&&a.bookSST){f=bt(\"v\",\"\"+Id(a.Strings,e.v,a.revStr",
+   "ng stator bore required 249.96/250.04 mm and observed 249.95/249.97 mm\",\"status\":\"Done\",\"serial\":\"27\",\"row\":"
+  ]
+ },
+ {
+  "id": 986,
+  "hits": [
+   "leave",
+   "approvals",
+   "department",
+   "approval",
+   "review",
+   "dispatch",
+   "record",
+   "signature",
+   "inspection",
+   "approve",
+   "register",
+   "drawing",
+   "revision",
+   "date",
+   "shift",
+   "quantity",
+   "approved",
+   "corrective action",
+   "required",
+   "report",
+   "must",
+   "approver",
+   "calibration",
+   "reviewer",
+   "root cause",
+   "training",
+   "reviewers",
+   "effective date",
+   "verified",
+   "reviewed",
+   "approves",
+   "reviews",
+   "approving",
+   "employee code",
+   "handover",
+   "signatures",
+   "approvers",
+   "responsibilities",
+   "approval_steps",
+   "rejection"
+  ],
+  "codes": [
+   "SMR HR 05"
+  ],
+  "evidence": [
+   ". Yield Divide required good pieces by the approved yield and round starts upward. At 90% yield, start 400 f",
+   "R WHAT THE ERP MUST DO Requisition Requester and stores Show free stock, minimum level, open orders and ",
+   "uests. Include required date and job. Sourcing Buyer Compare approved vendors, rates, freight, lead time and",
+   " held in a bin must not also appear as extra physical stock. Posting rules Every movement has a location",
+   " the same heat must receive its own approval. The inspector can print first- piece, in-process and pre-d",
+   "later revision must never alter a prior decision. CHECKPOINT DATA AND DECISION CONTROL Inspection plan P"
+  ]
+ },
+ {
+  "id": 987,
+  "hits": [
+   "shift",
+   "rev",
+   "approved",
+   "drawing",
+   "dispatch",
+   "date",
+   "training",
+   "rejection",
+   "register",
+   "report"
+  ],
+  "codes": [
+   "SMR/MNT 01"
+  ],
+  "evidence": []
+ },
+ {
+  "id": 988,
+  "hits": [
+   "leave",
+   "date",
+   "employee code",
+   "department",
+   "approved",
+   "signature",
+   "shift",
+   "handover"
+  ],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 989,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 1000,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 1001,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 1002,
+  "hits": [],
+  "codes": [],
+  "evidence": []
+ },
+ {
+  "id": 1008,
+  "hits": [
+   "prepared by",
+   "approved",
+   "date",
+   "rev"
+  ],
+  "codes": [],
+  "evidence": [
+   " जाना चािहये . Prepared By :- Approved By :- WORK INSTRUCTION WI.NO. :- SM/PROD/WI/01 DATE(ORIGIN). :- 01-05-20",
+   "िकलो .) डाले . Prepared By :- Approved By :- मो��ं ग करने का त�रका ( नो बेक ) 1. पेटन� चालु करने से पहले सुपरवा",
+   " बोमी तक रखना। Prepared By :- Approved By :- 3. पेईंट �ो से लगानेका। 4. पेईंट लगने के बाद मो� मे ह�ा हवा मारना ",
+   " :- 01-01-2020 Prepared By :- Approved By :- रेत िमश्रण का तरीका (CO ₂ ) 1. िम�र कैपेिसटी : - 160 िकलो . 2. सबस",
+   "ो जाना चािहये। Prepared By :- Approved By :- मो��ं ग करने का त�रका (CO ₂ ) 1. पेटन� चालु करने से पहले सुपरवाइजर",
+   " :- 01-01-2020 Prepared By :- Approved By :- CO2 कोर पेईंट करने का तरीका ( नो बैक ) 5. कोर ठंडा हो जाने के बाद "
+  ]
+ },
+ {
+  "id": 1014,
+  "hits": [
+   "checked by",
+   "drawing",
+   "inspection",
+   "date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/03"
+  ],
+  "evidence": []
+ },
+ {
+  "id": 1015,
+  "hits": [
+   "inspection",
+   "report",
+   "rev",
+   "date",
+   "drawing",
+   "checked by"
+  ],
+  "codes": [
+   "SMR/QC/03"
+  ],
+  "evidence": []
+ },
+ {
+  "id": 1018,
+  "hits": [
+   "inspection",
+   "report",
+   "rev",
+   "date",
+   "drawing",
+   "checked by"
+  ],
+  "codes": [
+   "SMR/QC/03"
+  ],
+  "evidence": []
+ },
+ {
+  "id": 1019,
+  "hits": [
+   "checked by",
+   "drawing",
+   "inspection",
+   "date",
+   "report",
+   "rev"
+  ],
+  "codes": [
+   "SMR/QC/03"
+  ],
+  "evidence": []
+ }
+]

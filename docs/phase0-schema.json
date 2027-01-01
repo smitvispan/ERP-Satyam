@@ -1,0 +1,2147 @@
+{
+  "plants": {
+    "source": "613 INDUCTION",
+    "purpose": "Site",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "departments": {
+    "source": "988",
+    "purpose": "Department",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plant_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "plants.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "users": {
+    "source": "986 pp14-17",
+    "purpose": "Account",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "roles": {
+    "source": "986 pp14-17",
+    "purpose": "Permission group",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "grants": {
+    "source": "986 pp14-17",
+    "purpose": "Scope",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "user_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "users.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "role_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "roles.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "plant_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "plants.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "permission",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "employees": {
+    "source": "988",
+    "purpose": "Employee",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "department_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "departments.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "designation",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "customers": {
+    "source": "591 2026 C",
+    "purpose": "Buyer",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "suppliers": {
+    "source": "602 SMR PST 07",
+    "purpose": "Vendor",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "items": {
+    "source": "610 KIPRA C",
+    "purpose": "Part",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "weight",
+        "type": "DECIMAL(18,4)",
+        "nullable": true,
+        "default": "NULL",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "aliases": {
+    "source": "610 KIPRA B",
+    "purpose": "Buyer part number",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "customer_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "customers.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "item_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "customer_part_code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "revisions": {
+    "source": "986 p5",
+    "purpose": "Drawing version",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "item_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "revision",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "document_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "documents.id",
+        "validation": "Existing parent, scoped access"
+      }
+    ]
+  },
+  "sales_orders": {
+    "source": "610 KIPRA E:F",
+    "purpose": "PO",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "customer_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "customers.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "po_number",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "po_date",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      }
+    ]
+  },
+  "sales_order_items": {
+    "source": "610 KIPRA D",
+    "purpose": "Demand",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "order_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "sales_orders.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "alias_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "aliases.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "ordered_qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "delivery_commitments": {
+    "source": "610 KIPRA G:N",
+    "purpose": "Weekly promises",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "line_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "sales_order_items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "period_start",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "period_end",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "plans": {
+    "source": "613 INDUCTION",
+    "purpose": "Plan revision",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plant_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "plants.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "period",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "revision",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "production_plan_items": {
+    "source": "613 INDUCTION B:F",
+    "purpose": "Plan by item",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plan_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "plans.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "item_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "schedule_qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      },
+      {
+        "name": "gross_plan_qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "allocations": {
+    "source": "986 pp6-8",
+    "purpose": "Split and pooled demand",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plan_item_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "production_plan_items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "line_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "sales_order_items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "work_orders": {
+    "source": "986 p8",
+    "purpose": "Work release",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plan_item_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "production_plan_items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "heats": {
+    "source": "986 p8",
+    "purpose": "Melt",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plant_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "plants.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "heat_number",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "grade",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      }
+    ]
+  },
+  "lots": {
+    "source": "614 ITEM SHEET B",
+    "purpose": "Casting lot",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "heat_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "heats.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "work_order_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "work_orders.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "machines": {
+    "source": "986 p10",
+    "purpose": "Equipment",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plant_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "plants.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "jobs": {
+    "source": "990 Kadi A:D",
+    "purpose": "Machine shop activity",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "machine_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "machines.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "lot_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "lots.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      },
+      {
+        "name": "hours",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "instruments": {
+    "source": "615 New Sheet",
+    "purpose": "Gauge",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "calibrations": {
+    "source": "615 Calibated 20.11.2026",
+    "purpose": "Calibration history",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "instrument_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "instruments.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "due",
+        "type": "DATE",
+        "nullable": true,
+        "default": "NULL",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      }
+    ]
+  },
+  "inspections": {
+    "source": "604 SMR QC 09",
+    "purpose": "Inspection",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "lot_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "lots.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "job_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": true,
+        "default": "NULL",
+        "index": "INDEX",
+        "foreign": "jobs.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "instrument_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": true,
+        "default": "NULL",
+        "index": "INDEX",
+        "foreign": "instruments.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "inspected",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      }
+    ]
+  },
+  "defects": {
+    "source": "617 1 K:W",
+    "purpose": "Defect master",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "rejections": {
+    "source": "617 1 G",
+    "purpose": "Defect breakdown",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "inspection_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "inspections.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "defect_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "defects.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "locations": {
+    "source": "614 ITEM SHEET G:I",
+    "purpose": "Balance bucket",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "plant_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "plants.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "stock_ledger": {
+    "source": "614 ITEM SHEET B:K",
+    "purpose": "Posted movement",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "lot_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "lots.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "from_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": true,
+        "default": "NULL",
+        "index": "INDEX",
+        "foreign": "locations.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "to_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": true,
+        "default": "NULL",
+        "index": "INDEX",
+        "foreign": "locations.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      },
+      {
+        "name": "source_key",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "dispatches": {
+    "source": "607 and 986 p12",
+    "purpose": "Shipment",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      }
+    ]
+  },
+  "dispatch_items": {
+    "source": "610 KIPRA H J L N",
+    "purpose": "Partial fulfilment",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "dispatch_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "dispatches.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "line_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "sales_order_items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "movement_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": "stock_ledger.id",
+        "validation": "Existing parent, scoped access"
+      }
+    ]
+  },
+  "purchase_orders": {
+    "source": "986 p7",
+    "purpose": "Supplier order",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "supplier_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "suppliers.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      }
+    ]
+  },
+  "purchase_lines": {
+    "source": "986 p7",
+    "purpose": "PO quantity",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "purchase_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "purchase_orders.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "item_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "items.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "qty",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "receipts": {
+    "source": "602 SMR PST 07",
+    "purpose": "Receipt",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "purchase_line_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "purchase_lines.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "received",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      },
+      {
+        "name": "accepted",
+        "type": "DECIMAL(18,4)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Nonnegative, confirm UOM"
+      }
+    ]
+  },
+  "complaints": {
+    "source": "591 2026 A:K",
+    "purpose": "Customer issue",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "customer_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "customers.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "receipt_date",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "reference",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "category",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "item_description",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "issue",
+        "type": "TEXT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "returned",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "response_date",
+        "type": "DATE",
+        "nullable": true,
+        "default": "NULL",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "repeated",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "submission",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "capa": {
+    "source": "590 and 604 SMR QC 08-New",
+    "purpose": "Corrective action",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "complaint_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "complaints.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "root_cause",
+        "type": "TEXT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "action",
+        "type": "TEXT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "implementation_date",
+        "type": "DATE",
+        "nullable": true,
+        "default": "NULL",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "effectiveness",
+        "type": "TEXT",
+        "nullable": true,
+        "default": "NULL",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "leave_applications": {
+    "source": "988 and 600 SMR HR 05",
+    "purpose": "Absence",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "employee_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "employees.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "start",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "end",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "handover",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "default": "NULL",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "leave_ledger": {
+    "source": "986 pp18-27",
+    "purpose": "Balance delta pending policy",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "application_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "leave_applications.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "minutes",
+        "type": "INT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "training": {
+    "source": "986 p13",
+    "purpose": "Training evidence",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "employee_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "employees.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "document_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "documents.id",
+        "validation": "Existing parent, scoped access"
+      }
+    ]
+  },
+  "maintenance": {
+    "source": "605 SMR MNT 01",
+    "purpose": "Machine service",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "machine_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "machines.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "documents": {
+    "source": "599 SMR QMS 01",
+    "purpose": "Controlled record",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "code",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "attachments": {
+    "source": "986 p5",
+    "purpose": "Private file version",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "document_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "documents.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "revision",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "storage_key",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "UNIQUE",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "sha256",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "audit_records": {
+    "source": "619",
+    "purpose": "Finding",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "document_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "documents.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "day",
+        "type": "DATE",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": null,
+        "validation": "Valid calendar date"
+      },
+      {
+        "name": "observation",
+        "type": "TEXT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "approval_history": {
+    "source": "988",
+    "purpose": "Decision trail",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "document_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "documents.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "actor_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "users.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "decision",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "decided_at",
+        "type": "DATETIME(6)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "nullable": true,
+        "default": "NULL",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "audit_logs": {
+    "source": "986 pp14-17",
+    "purpose": "Change evidence",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "actor_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "users.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "action",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "entity",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "record_key",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "recorded_at",
+        "type": "DATETIME(6)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "import_batches": {
+    "source": "986 pp28-34",
+    "purpose": "Approved import",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "attachment_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "attachments.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "actor_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "users.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  },
+  "import_rows": {
+    "source": "610 KIPRA",
+    "purpose": "Raw row provenance",
+    "columns": [
+      {
+        "name": "id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "PK AUTO_INCREMENT",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "batch_id",
+        "type": "BIGINT UNSIGNED",
+        "nullable": false,
+        "default": "none",
+        "index": "INDEX",
+        "foreign": "import_batches.id",
+        "validation": "Existing parent, scoped access"
+      },
+      {
+        "name": "sheet",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "row_number",
+        "type": "INT",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "payload",
+        "type": "JSON",
+        "nullable": false,
+        "default": "none",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      },
+      {
+        "name": "error",
+        "type": "TEXT",
+        "nullable": true,
+        "default": "NULL",
+        "index": "none",
+        "foreign": null,
+        "validation": "Validate type and requiredness"
+      }
+    ]
+  }
+}

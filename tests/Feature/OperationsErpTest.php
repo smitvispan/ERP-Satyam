@@ -11,6 +11,7 @@ use Database\Seeders\FoundationSeeder;
 use Database\Seeders\MasterSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class OperationsErpTest extends TestCase
@@ -74,6 +75,13 @@ class OperationsErpTest extends TestCase
             'qty' => 100,
         ])->assertSessionHasErrors('qty');
 
+        $transfer = ['plant_id' => $plant->id, 'item_id' => $item->id, 'location_stage' => 'Foundry', 'to_stage' => 'MachineShop', 'direction' => 'TRANSFER', 'qty' => 30, 'reference_no' => 'TX-TEST'];
+        $this->post('/erp/stock-ledger', $transfer)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('erp_stock_movements', ['reference_no' => 'TX-TEST', 'location_stage' => 'MachineShop', 'qty' => 30, 'direction' => 'IN']);
+        $this->assertDatabaseHas('erp_stock_movements', ['reference_no' => 'TX-TEST', 'location_stage' => 'Foundry', 'qty' => 30, 'direction' => 'OUT']);
+        $this->post('/erp/stock-ledger', $transfer)->assertSessionHasErrors('qty');
+        $this->post('/erp/stock-ledger', ['to_stage' => 'Foundry'] + $transfer)->assertSessionHasErrors('to_stage');
+        $this->assertSame(2, DB::table('erp_stock_movements')->where('reference_no', 'TX-TEST')->count());
         $machine = ErpMachine::query()->where('code', 'VTL-01')->firstOrFail();
         $this->post('/erp/production/jobs', [
             'job_no' => 'JOB-001',

@@ -47,3 +47,20 @@ flowchart LR
     L3 -->|Approved| L4["Post to Leave Ledger"]
     L3 -->|Rejected| L5["Release Reservation"]
 ```
+
+
+## 2027-01-01 evidence review
+
+Proposed joins from F610, F613, F614 and F617.
+
+```mermaid
+flowchart LR
+ PO --> Line --> Allocation --> PlanLine --> WorkOrder --> Lot
+ Heat --> Lot --> Job --> Inspection
+ Inspection --> Rejection
+ Inspection --> ReleasedMovement --> ShipmentLine
+ Line --> ShipmentLine
+ ShipmentLine --> Complaint --> CAPA --> Verification
+```
+
+A split order uses multiple allocations. A heat can supply several lots. Dispatch consumes a released movement once. Check item identity and lock the order allocation and movement together. The complaint join is proposed. F591 does not guarantee a shipment identifier.

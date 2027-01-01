@@ -46,6 +46,7 @@
         <button type="button" aria-label="Zoom out" data-zoom="-1" disabled>&minus;</button>
     </div>
 </section>
+@include('partials.shift-intel')
 <div class="instruments">
     <section class="monitor trend">
         <h2>@include('plant-icon',['icon'=>'Stock In'])New entries <small>Last 7 days</small></h2>

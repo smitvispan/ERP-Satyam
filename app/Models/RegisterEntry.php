@@ -19,6 +19,11 @@ abstract class RegisterEntry extends Model
 
     public static function records(): Builder
     {
-        return static::query()->where('area', static::AREA);
+        $query = static::query()->where('area', static::AREA);
+        if (auth()->user()?->role !== 'Admin') {
+            $query->where('plant_id', auth()->user()?->plant_id);
+        }
+
+        return $query;
     }
 }

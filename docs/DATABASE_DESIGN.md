@@ -53,3 +53,8 @@
 - `leave_applications` (`id`, `sr_no` UNIQUE, `employee_id` FK, `leave_type_id` FK, `from_date`, `to_date`, `duration_type`, `total_days`, `is_emergency`, `reliever_id` FK, `status`, `hod_id` FK, `decision_at`)
 - `leave_ledger` (`id`, `employee_id` FK, `leave_type_id` FK, `year`, `delta_days`, `source_type`, `source_id`)
 - `import_batches` & `import_errors` (`id`, `file_name`, `module`, `total_rows`, `imported_rows`, `failed_rows`, `status`)
+
+
+## 2027-01-01 review
+
+Review phase0-schema.json for 47 proposed MySQL tables and field constraints. File IDs resolve in phase0-files.json. References to 986 identify plan proposals only. Foreign keys have many-to-one cardinality and RESTRICT deletion. Posted rows require reversals. Proposed uniqueness within parent scope for customer + PO, customer + part code, order line + commitment period, plant + heat + date, document + revision and batch + sheet + row. Reject cross-plant joins, empty movements, identical endpoints, nonpositive movement quantities and duplicate source keys. Lock balances before posting. No production DDL. Confirm document ownership links, financial precision and unresolved field mappings first.

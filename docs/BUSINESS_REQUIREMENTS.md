@@ -26,3 +26,17 @@ Each requirement is classified strictly as:
 10. **Leave Application & Notice** *(Confirmed — `Satyam-Leave-Application.pdf`)*: Apply at least 1 working day in advance except emergencies; requires Employee and H.O.D. approval.
 11. **Conflicting Leave Entitlements** *(Requires management confirmation — `ERP English` p. 21)*: `LEAVE-ATTENDANCE POLICY.doc` lists `10 CL / 10 SL / 15 PL`, Apprentice text lists `12 CL / 15 SL`, `MY-Leave-Card.xls` lists `8 CL / 8 SL / 10 PL`, `leaverules.doc` lists `8 CL`. HR must confirm active policy before automated balance deductions go live.
 12. **Payroll & Statutory Calculations** *(Requires management confirmation)*: PF/ESI/salary formulas must not be guessed; confirm active payroll structure with HR & Finance.
+
+
+## 2027-01-01 evidence review
+
+|Evidence|Observed requirement|Review boundary|
+|---|---|---|
+|610 KIPRA G3:Q4|Four dated customer commitments and weekly actuals. Q4 subtracts O4 from ordered D4.|Identify cancellation and excess rules.|
+|613 INDUCTION D6 F6 AN6|Gross schedule uses 1.5, tentative plan deducts stock and production multiplies by casting weight.|Do not globalize this factor or weight unit.|
+|614 ITEM SHEET G6:J6|Foundry, machining and ready balances are distinct. Transfers move stock once.|598 MARCH2026 needs period reconciliation.|
+|617 sheet 1 F5:G5|Deduct foundry defect sum K:W from E. Keep machining and customer returns separate.|Check overlapping defects and zero denominators.|
+|591 sheet 2026 row 3 and 590|Track receipt, reference, response, recurrence, returned material and CAPA. Record cause, action, implementation and effectiveness.|Prepared and approved signatures do not identify authorized roles.|
+|988 proposed form, 600 SMR HR 05|Applicant, dates, contacts, handover, employee and HOD signature, decision date.|Confirm approval order, emergency handling, fractions and leave debit policy.|
+|604 SMR QC 08-Old/New, 600 SMR HR 02-Old/New, 615 OLD/New Sheet|Multiple revisions coexist.|No supersession without owner decision.|
+|986 pp 5?13|Planning, heat traceability, inspection, dispatch and controls described as design proposals.|No assumed payroll, valuation or tax rules.|

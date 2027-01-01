@@ -18,7 +18,27 @@
         <label>Plant *<select name="plant_id" required>@foreach($plants as $p)<option value="{{ $p->id }}">{{ $p->code }} &mdash; {{ $p->name }}</option>@endforeach</select></label>
         <label>Item *<select name="item_id" required>@foreach($items as $it)<option value="{{ $it->id }}">{{ $it->item_code }} &mdash; {{ $it->name }}</option>@endforeach</select></label>
         <label>Stage *<select name="location_stage" required><option value="Foundry">Foundry (Stock at Satyam)</option><option value="MachineShop">Machine Shop</option><option value="RFD">RFD (Ready for Dispatch)</option><option value="InTransit">In Transit</option><option value="QCHold">QC Hold</option><option value="Scrap">Scrap</option></select></label>
-        <label>Direction *<select name="direction" required><option value="IN">IN (+)</option><option value="OUT">OUT (-)</option></select></label>
+        <label>Direction *<select name="direction" required><option value="IN">IN (+)</option><option value="OUT">OUT (-)</option><option value="TRANSFER">Transfer between stages</option></select></label>
+<label id="destination-stage" style="display:none">Destination stage<select name="to_stage" disabled><option value="">Choose destination</option>
+@foreach(['Foundry','MachineShop','RFD','QCHold','InTransit','Scrap'] as $stage)
+<option>{{$stage}}</option>
+@endforeach
+</select></label>
+<script>
+{
+const field=document.getElementById('destination-stage'), controls=field.closest('form').elements;
+function stageOptions(){
+const enabled=controls.direction.value==='TRANSFER';
+field.style.display=enabled?'grid':'none';
+controls.to_stage.disabled=!enabled;
+controls.to_stage.required=enabled;
+for(const option of controls.to_stage.options)option.disabled=option.value===controls.location_stage.value;
+if(controls.to_stage.value===controls.location_stage.value)controls.to_stage.value='';
+}
+controls.direction.onchange=controls.location_stage.onchange=stageOptions;
+stageOptions();
+}
+</script>
         <label>Quantity *<input type="number" name="qty" min="1" required value="1"></label>
         <label>Reference / Challan / Heat<input name="reference_no" maxlength="60"></label>
         <label>Remarks<input name="remarks" maxlength="255"></label>

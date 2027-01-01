@@ -36,8 +36,12 @@ class LeaveNotificationTest extends TestCase
         Notification::assertSentTo($admin, LeaveStatusNotification::class, fn (LeaveStatusNotification $n) => $n->event === 'submitted');
         Notification::assertSentTo($employee, LeaveStatusNotification::class, fn (LeaveStatusNotification $n) => $n->event === 'submitted');
 
-        $this->actingAs($hr);
-        $this->post('/state/'.$leaveId, ['action' => 'Approved'])->assertRedirect();
+        $this->actingAs($hr)->post('/state/'.$leaveId, ['action' => 'Approved'])->assertForbidden();
+        $this->actingAs($admin);
+        $this->post('/state/'.$leaveId, ['action' => 'Approved', 'decision_note' => 'Handover checked'])->assertRedirect();
+        $this->get('/leave?mode=view&id='.$leaveId)->assertOk()->assertSee('Handover checked');
+        $this->post('/state/'.$leaveId, ['action' => 'Rejected'])->assertStatus(409);
+        $this->assertDatabaseHas('audit_logs', ['record_id' => $leaveId, 'module' => 'Leave', 'action' => 'Approved']);
 
         Notification::assertSentTo($employee, LeaveStatusNotification::class, function (LeaveStatusNotification $n) use ($employee): bool {
             if ($n->event !== 'approved' || $n->status !== 'Approved') {
@@ -57,7 +61,8 @@ class LeaveNotificationTest extends TestCase
         ])->assertSessionHasNoErrors();
 
         $leave2Id = (int) DB::table('entries')->where('area', 'Leave')->orderByDesc('id')->value('id');
-        $this->actingAs($hr);
+        $this->actingAs($hr)->post('/state/'.$leave2Id, ['action' => 'Rejected'])->assertForbidden();
+        $this->actingAs($admin);
         $this->post('/state/'.$leave2Id, ['action' => 'Rejected'])->assertRedirect();
 
         Notification::assertSentTo($employee, LeaveStatusNotification::class, fn (LeaveStatusNotification $n) => $n->event === 'rejected' && $n->status === 'Rejected');

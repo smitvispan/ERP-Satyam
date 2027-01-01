@@ -8,3 +8,8 @@
    - **Step 3 (Active Transactions)**: Import open PO lines (`CUSTOMER DISPATCH PLANNING`), active monthly plan (`PRODUCTION PLAN-DEC- 26.xlsx`), and open complaints (`customer complaint Register-2026.xlsx`).
    - **Step 4 (Historical Archive)**: Keep 2025 complaints, old PDFs, and `hard copy data.pdf` as indexed read-only attachments.
 4. **Reconciliation Gate**: After each import batch, compare `Excel Sum` vs `ERP DB Sum` for Stock, Pending PO Qty, Rejection Qty, and Leave Balances before enabling live postings.
+
+
+## 2027-01-01 evidence review
+
+Quarantine both F613 and F984 pending source election. Identical names and different hashes cannot establish precedence. Block F598 opening, unverified links, unknown revisions and inferred formulas. Stage source hash + sheet + row once. Reconcile F610 Q4, F614 G:J, F617 F:G and F612 plan vs actual by period before sign-off. No files imported.

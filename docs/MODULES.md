@@ -15,3 +15,8 @@
 | 11 | **HR & Leave** | `2. SMR HR`, `Satyam-Leave-Application.pdf` | Employee Master, `SMR HR 05` Leave Application, Leave Ledger, Training, Skill Matrix |
 | 12 | **Maintenance & QMS** | `7. SMR MNT`, `1-SMR QMS`, `Audit Report.pdf` | Breakdown Tickets, PM Schedules, Critical Spares, Audits & Document Control |
 | 13 | **Dashboards & Export Engine** | `Satyam-Dashboard.html`, `ERP Plan` p. 3 | Live DB KPIs, Filtered Excel/CSV & PDF Exports, Invoice/CAPA/Leave PDF Downloads |
+
+
+## 2027-01-01 evidence review
+
+The 47 proposed tables in phase0-schema.json identify dependencies by foreign key. Resolve plants, scoped people, customers, aliases, items and revisions before transactional imports. F599?605 identify QMS, HR, commercial, procurement, production, quality and maintenance registers. Require role review for each export and separate drawing and employee access.

@@ -65,3 +65,10 @@
 
 - `C:\satyam\CFRBACKUP-WNQPYGYH\` (278 files, ~50.4 MB): Quick Heal / CFR backup archive (`.cfa`, `.ini`, `.cfrdb`). Recorded separately per Phase 0 rules; do not import or assume contents.
 - Temporary Excel lock files (`~$*.xlsx`): Excluded from all imports.
+
+
+## 2027-01-01 review
+
+Use phase0-files.json as the authoritative scan index. Paths are relative to C:/satyam. All 1030 files were hashed. Department and purpose are provisional filename classifications. {"Audit":3,"Backup":278,"Quality":316,"Unclassified":17,"Inventory":2,"HR and MR":359,"Sales":1,"Purchasing":1,"Foundry":1,"Maintenance":1,"Dispatch":3,"Machining":45,"Planning":3}
+
+58 repeated hashes beyond first copies including 15 lock files. Compare original IDs before disposition. 278 backup files are inventory only. 20 Office locks excluded. 10 PDFs without text and one empty text file need review. Binary only means no semantic claim. See phase0-docs.json for text signals and limited evidence. RTF extraction is approximate. Keep these files private.

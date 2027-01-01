@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Services\DispatchStock;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -53,6 +54,9 @@ class User extends Authenticatable
 
     public function permits(string $area, string $action = 'view'): bool
     {
+        if ($area === 'Complaints' && $action === 'close') {
+            return $this->role === 'Admin';
+        }
         if ($area === 'Team') {
             return $this->role === 'Admin';
         }
@@ -71,7 +75,7 @@ class User extends Authenticatable
 
     public function canChangeEntry(object $entry, string $action): bool
     {
-        if (! $this->permits($entry->area, $action)) {
+        if (DispatchStock::generated($entry) || ! $this->permits($entry->area, $action)) {
             return false;
         }
         if ($entry->area === 'Leave') {

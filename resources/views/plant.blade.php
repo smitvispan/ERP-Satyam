@@ -15,7 +15,7 @@ $groups=[
 'Master data'=>['Customers','Products','Suppliers'],
 'Commercial'=>['Orders','Invoices','Purchases','Receipts'],
 'Inventory'=>['Stock In','Stock Out'],
-'Production'=>['Foundry','Machining','Quality','Maintenance'],
+'Production'=>['Production Plans','Foundry','Machining','Quality','Maintenance'],
 'Fulfilment'=>['Dispatch','Returns','Complaints'],
 'Administration'=>['Accounts','Leave','Team']];
 @endphp
@@ -32,6 +32,7 @@ $groups=[
 <button id="toggle" aria-controls="rail" aria-label="Toggle navigation" aria-expanded="false">@include('plant-icon',['icon'=>'menu'])</button>
 <div class="crumb"><a href="/">Plant ERP</a> <span>/</span> {{$area}}</div>
 <time>@include('plant-icon',['icon'=>'Leave']){{now()->format('D, d M Y')}}</time>
+@include('workspace-tools')
 @php
 $hasPhoto=Illuminate\Support\Facades\Storage::disk('local')->exists($u->photoPath());
 @endphp
@@ -82,24 +83,13 @@ $quantityLabel = match($area){
 };
 $columns = array_slice($design,3);
 @endphp
-<div class="module" style="--accent:{{$accent}}">
+<div class="module {{$mode==='list'?'product-catalog':''}}" style="--accent:{{$accent}}">
 <div class="heading">
 <h1>@include('plant-icon',['icon'=>$area])<span><small>{{collect($groups)->search(fn($list)=>in_array($area,$list,true))}} &middot; {{\App\Services\RegisterExport::smrCode($area)}}</small>{{$area}}<strong>{{$caption}}</strong></span></h1>
 @if($mode!=='list')
 <a class="outline" href="{{$base}}">&larr; Back to {{$area}}</a>
 @else
 <div class="actions">
-@if(!$team)
-@php
-$topExportParams = http_build_query(array_filter([
-    'area' => $area,
-    'status' => $status ?? null,
-    'q' => request('q'),
-], fn ($v) => $v !== null && $v !== ''));
-@endphp
-<a class="outline" href="/export?{{$topExportParams}}&format=excel">Export Excel</a>
-<a class="outline" href="/export?{{$topExportParams}}&format=pdf">Export PDF</a>
-@endif
 @if($u->permits($area,'add'))
 <a class="primary" href="{{$base}}&mode=new">+ {{$team?'Add user':($area==='Leave'?'Request leave':'New '.strtolower($noun))}}</a>
 @endif
@@ -116,6 +106,7 @@ $topExportParams = http_build_query(array_filter([
     <p>{{count($menu)>1?'Your assigned modules':'No modules assigned. Contact your administrator.'}}</p></div>
 </section>
 @if(count($menu)>1)
+@include('partials.shift-intel')
 <section class="monitor quick" style="margin:16px 0">
     <h2>Quick access</h2>
     <div class="shortcuts">
@@ -129,22 +120,68 @@ $topExportParams = http_build_query(array_filter([
 @include('plant-overview')
 @endif
 @endif
+@if($mode==='list')
+@php
+$catalog=!$home && !$team;
+$papers=array_filter(config('paper'),fn($item)=>$item[0]===$area || ($home && $u->role==='Admin'));
+@endphp
+@if(!$home)
+<section class="catalog-tools" aria-label="{{$area}} reports">
+<strong>@include('plant-icon',['icon'=>'Receipts']) Reports</strong>
+@endif
+@if($u->role==='Admin')
+@php
+$books=match($area){
+    'Customers','Orders'=>'601',
+    'Suppliers','Purchases','Receipts'=>'594,602',
+    'Stock In','Stock Out'=>'594,598,602',
+    'Products','Foundry','Machining','Production Plans','Dispatch'=>'603,595',
+    'Quality','Complaints','Returns'=>'595,604',
+    'Maintenance'=>'596,605',
+    'Leave','Team'=>'600',
+    default=>'599',
+};
+@endphp
+<a class="outline" href="{{route('sources.index',['books'=>$books])}}">{{$catalog?'Excel forms':'Source reports - Excel forms'}}</a>
+@endif
+@if($papers)
+<form method="get" action="{{route('login',[],false)}}" target="_blank" style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0">
+<input type="hidden" name="area" value="{{$area}}">
+@foreach(['q','status'] as $filter)
+@if(is_string(request($filter)) && request($filter)!=='')<input type="hidden" name="{{$filter}}" value="{{request($filter)}}">@endif
+@endforeach
+<label for="paper">{{$catalog?'Print format':'Hard copy reports'}}</label>
+<select style="width:auto;max-width:100%;min-width:0" id="paper" name="paper" required>
+@foreach($papers as $number=>$format)<option value="{{$number}}">{{$number}} - {{$format[1]}}</option>@endforeach
+</select>
+@if(!$home)<label><input style="width:auto;height:auto" type="checkbox" name="blank" value="1"> Blank form</label>@endif
+<button type="submit">{{$home?'Open blank form':'Print / Save PDF'}}</button>
+</form>
+@endif
+@if(!$home)
+<a class="outline guide-download" href="/Satyam-ERP-Guide-Gujarati.pdf" download>Gujarati guide &darr;</a>
+</section>
+@endif
+@endif
 @if(!$home && !$team)
 <div class="filters">
 @foreach(array_merge(['All'], $area==='Leave'?['Pending','Approved','Rejected']:['Open','Closed']) as $state)
 <a href="{{$base}}&status={{$state==='All'?'':$state}}&q={{urlencode((string)request('q'))}}#register" @if(($status??'All')===$state) aria-current="true" @endif>
-<span>{{$state}}</span><b>{{$state==='All'?$counts->sum():($counts[$state]??0)}}</b></a>
+<span>@if($catalog)@include('plant-icon',['icon'=>match($state){'All'=>$area,'Closed','Approved'=>'Closed','Pending'=>'Pending',default=>'Stock In'}])@endif{{$state}}</span><b>{{$state==='All'?$counts->sum():($counts[$state]??0)}}</b></a>
 @endforeach
 </div>
 @endif
 <section class="box register" id="register">
 <div class="bar">
 <h2>@if($home) @include('plant-icon',['icon'=>'menu']) @endif {{$home?'Recent activity':($team?'Team members':$noun.' register')}}</h2>
+@if(!$catalog)
+<a class="outline" href="{{request()->fullUrlWithQuery(['export'=>'csv'])}}">Export CSV</a>
+@endif
 @if(!$team)
 <form class="search" action="/#register"><input type="hidden" name="area" value="{{$area}}">
 
 @if(!$home && $status)<input type="hidden" name="status" value="{{$status}}">@endif
-<input type="search" name="q" aria-label="Search records" value="{{request('q')}}" placeholder="Reference, name or item">
+<input type="search" name="q" aria-label="Search records" value="{{request('q')}}" placeholder="{{$area==='Products'?'Search part, reference or drawing':'Reference, name or item'}}">
 @if($home)
 <select aria-label="Module" name="module" onchange="this.form.requestSubmit()">
 <option value="">All modules</option>
@@ -168,10 +205,21 @@ $exportParams = http_build_query(array_filter([
     'q' => request('q'),
 ], fn ($v) => $v !== null && $v !== ''));
 @endphp
+@if($catalog)
+<div class="catalog-export" role="group" aria-label="Export {{$area}} register">
+<span>Export</span>
+<a class="outline" href="{{request()->fullUrlWithQuery(['export'=>'csv'])}}" aria-label="Export CSV">CSV</a>
+<a class="outline" href="/export?{{$exportParams}}&format=excel" aria-label="Export Excel">Excel</a>
+<a class="outline" href="/export?{{$exportParams}}&format=pdf" aria-label="Export PDF">PDF</a>
+</div>
+@else
 <a class="outline" href="/export?{{$exportParams}}&format=excel" title="Export Excel">Export Excel</a>
 <a class="outline" href="/export?{{$exportParams}}&format=pdf" title="Export PDF">Export PDF</a>
+@endif
 @if($home)
 <a class="outline" href="/export?area=Overview&format=zip" title="Export all permitted data as ZIP">Export All (ZIP)</a>
+<a class="outline" href="/export?area=Overview&format=pdf">All registers PDF</a>
+<a class="outline" href="/Satyam-ERP-Guide-Gujarati.pdf" download>Gujarati guide</a>
 @endif
 </form>
 @endif
@@ -210,12 +258,23 @@ $values=json_decode($e->details??'{}',true);
     default=>$values[str_replace(' ','_',strtolower($column))]??'-'
 } }}</span>
 @endforeach
-<span data-label="{{$quantityLabel??'Created'}}">{{$quantityLabel?number_format($e->qty):date('d M Y',strtotime($e->created_at))}}</span>
+<span data-label="{{$quantityLabel??'Created'}}">{{$quantityLabel?number_format($e->qty):date('d M Y',strtotime($e->created_at))}}
+@foreach($progressTargets??[] as $targetArea)
+@php
+$actual=(int)(($progressRows[$e->id]??collect())->firstWhere('area',$targetArea)->completed??0);
+@endphp
+<small class="linked-amount">{{$targetArea}} {{number_format($actual)}}</small>
+@if(in_array($targetArea,['Dispatch','Receipts','Foundry','Stock In','Stock Out'],true))
+<progress class="linked-progress" aria-label="{{$targetArea}} quantity" value="{{min($actual,$e->qty)}}" max="{{max(1,$e->qty)}}"></progress>
+<small class="linked-amount">Balance {{number_format($e->qty-$actual)}}</small>
+@endif
+@endforeach
+</span>
 @else
 <span>{{$team?$e->email:match($secondaryName){'Module'=>$e->area,'Through'=>$e->until,default=>(json_decode($e->details??'{}',true)[strtolower(str_replace(' ','_',$secondaryName))]??'-')} }}</span>
 <small>{{$e->created_at?date('d M Y',strtotime($e->created_at)):'-'}}</small>
 @endif
-<mark class="{{$team?'':$e->status}}">{{$team?$e->role:$e->status}}</mark>
+<mark class="{{$team?'':$e->status}}">{{$team?$e->role.($e->is_active?'':' (Inactive)'):$e->status}}</mark>
 <div class="actions">
 @if(!$team && $e->area==='Invoices')
 <a title="Download PDF" aria-label="Download PDF {{$name}}" class="View" href="/entry/{{$e->id}}/pdf">@include('plant-icon',['icon'=>'Invoices'])<span>PDF</span></a>
@@ -244,6 +303,17 @@ $leave=$area==='Leave';
 <section class="box record-panel">
 @if($editing||$mode==='new')
 <h2>@include('plant-icon',['icon'=>'Edit']){{$editing?'Edit':'New'}} {{strtolower($noun)}}</h2>
+@php
+$example=config('entry_examples')[$area]??null;
+@endphp
+@if($example)
+<details class="entry-help">
+<summary>Data entry example &middot; <span lang="gu">{{$example['name']}}</span></summary>
+<p lang="gu">{{$example['help']}}</p>
+<dl>@foreach($example['fields'] as $label=>$sample)<div><dt>{{$label}}</dt><dd>{{$sample}}</dd></div>@endforeach</dl>
+<a href="/Satyam-ERP-Guide-Gujarati.pdf" download>Download all examples (Gujarati PDF)</a>
+</details>
+@endif
 <form method="post" action="{{$target}}" class="sheet">@csrf
 @if($editing) @method('PUT') @endif
 @if($team)
@@ -251,6 +321,30 @@ $leave=$area==='Leave';
 <label>Work email<input type="email" name="email" required value="{{old('email',$record->email??'')}}"></label>
 <label>Role<select name="role">@foreach(array_reverse($roles) as $role)<option @selected(old('role',$record->role??'')===$role)>{{$role}}</option>@endforeach</select></label>
 <label>Password {{$editing?'(leave blank to keep current)':''}}<input type="password" autocomplete="new-password" name="password" minlength="10" maxlength="72" @required(!$editing)></label>
+<label>Plant<select name="plant_id" id="team-plant"><option value="">Unassigned</option>
+@foreach($plants as $plant)
+<option value="{{$plant->id}}" @selected(old('plant_id',$record->plant_id??null)==$plant->id)>{{$plant->name}}</option>
+@endforeach
+</select></label>
+<label>Department<select name="department_id" id="team-department"><option value="">Unassigned</option>
+@foreach($departments as $department)
+<option data-plant="{{$department->plant_id}}" value="{{$department->id}}" @selected(old('department_id',$record->department_id??null)==$department->id)>{{$department->name}}</option>
+@endforeach
+</select></label>
+<label>Account status<select name="is_active" @disabled($record?->is($u))><option value="1">Active</option><option value="0" @selected(!old('is_active',$record->is_active??true))>Inactive</option></select></label>
+<script>
+{
+ const plant=document.querySelector('#team-plant'),dept=document.querySelector('#team-department');
+ function syncDepartment(){
+ for(const item of dept.querySelectorAll('[data-plant]')){
+ item.hidden=item.disabled=item.dataset.plant!==plant.value;
+ if(item.disabled&&item.selected)dept.value='';
+ }
+ }
+ plant.onchange=syncDepartment;
+ syncDepartment();
+}
+</script>
 @include('employee-rights')
 @else
 <input type="hidden" name="area" value="{{$area}}">
@@ -275,15 +369,20 @@ $leave=$area==='Leave';
 @if($area==='Orders')
 @include('order-fields')
 @else
+@if(isset($dispatchParts))
+@include('partials.dispatch-part')
+@else
 @if(isset($stockParts))
 <datalist id="part-codes">@foreach($stockParts as $part)<option value="{{$part->ref}}">{{$part->title}}</option>@endforeach</datalist>
 @endif
-<label @if($area==='Customers') class="customer-name" @endif>{{$fields[0]}}<input @if(isset($stockParts)) list="part-codes" @endif name="title" maxlength="140" required value="{{old('title',$record->title??'')}}"></label>
+<label @if($area==='Customers') class="customer-name" @endif>{{$fields[0]}}<input @if(isset($stockParts)) list="part-codes" @endif name="title" placeholder="e.g. {{$example['fields'][$fields[0]]??''}}" maxlength="140" required value="{{old('title',$record->title??($area==='Stock In' && isset($stockParts) && $stockParts->pluck('ref')->containsStrict(request('sku')) ? request('sku') : ''))}}"></label>
 @endif
-@if($area!=='Customers')
+@endif
+@if($quantityLabel!==null)
 <label>{{$area==='Accounts'?'Amount (whole INR)':'Quantity'}}<input type="number" min="1" name="qty" required value="{{old('qty',$record->qty??1)}}"></label>
 @endif
 @endif
+@include('flow-fields')
 @unless($area==='Invoices')
 <h3 class="wide section-label">@include('plant-icon',['icon'=>$area]) {{$caption}}</h3>
 @foreach(array_slice($fields,1) as $field)
@@ -291,10 +390,14 @@ $leave=$area==='Leave';
 @php
 $key=str_replace(' ','_',strtolower($field));
 @endphp
-@if($area==='Customers' && $field==='Address')
+@if($area==='Products' && $field==='Unit')
+<label>Unit<input name="unit" list="product-units" value="{{old('unit',$details['unit']??'')}}" placeholder="PCS, KG, MT..." maxlength="255">
+<datalist id="product-units">@foreach(['PCS'=>'Pieces','KG'=>'Kilograms','MT'=>'Metric tonnes','NOS'=>'Numbers','SET'=>'Sets','MTR'=>'Metres','LTR'=>'Litres'] as $unit=>$meaning)<option value="{{$unit}}">{{$meaning}}</option>@endforeach</datalist>
+<small>PCS for parts &middot; KG for material sold by weight</small></label>
+@elseif(in_array($area,['Customers','Suppliers']) && $field==='Address')
 <label class="wide">Address<textarea rows="2" maxlength="255" name="address" autocomplete="street-address">{{old('address',$details['address']??'')}}</textarea></label>
 @else
-<label>{{$field}}<input name="{{$key}}" type="{{match($field){'Email'=>'email','Phone'=>'tel','Due date'=>'date','Unit price'=>'number',default=>'text'} }}" @if($field==='Unit price') min="0" step="any" @endif value="{{old($key,$details[$key]??'')}}"></label>
+<label>{{$field}}<input name="{{$key}}" placeholder="e.g. {{$example['fields'][$field]??''}}" type="{{match($field){'Email'=>'email','Phone'=>'tel','Due date','Implementation date','Effective date','Expected return'=>'date','Unit price'=>'number',default=>'text'} }}" @if($field==='Unit price') min="0" step="any" @endif value="{{old($key,$details[$key]??$leaveDefaults[$key]??'')}}"></label>
 @endif
 @endforeach
 @endunless
@@ -305,11 +408,16 @@ $key=str_replace(' ','_',strtolower($field));
 @else
 <h2>@include('plant-icon',['icon'=>$mode==='delete'?'Delete':'View']){{$mode==='delete'?'Confirm deletion':$noun.' details'}}</h2>
 @php
-$info=$team?['Name'=>$record->name,'Email'=>$record->email,'Role'=>$record->role]:['Reference'=>$record->ref,$fields[0]=>$record->title,'Date'=>$record->day,'Status'=>$record->status,'Created by'=>$record->name,($leave?'Calendar days':($area==='Accounts'?'Amount (INR)':'Quantity'))=>$record->qty];
-if ($area==='Customers') { unset($info['Quantity']); }
-if($leave)$info['Through']=$record->until;
+$info=$team?['Name'=>$record->name,'Email'=>$record->email,'Role'=>$record->role,'Plant'=>$record->plant?->name,'Department'=>$record->department?->name,'Account status'=>$record->is_active?'Active':'Inactive','Last login'=>$record->last_login_at?->format('d M Y H:i')]:['Reference'=>$record->ref,$fields[0]=>$record->title,'Date'=>$record->day,'Status'=>$record->status,'Created by'=>$record->name,($leave?'Calendar days':($area==='Accounts'?'Amount (INR)':'Quantity'))=>$record->qty];
+if ($quantityLabel===null) { unset($info['Quantity']); }
+if($leave){
+$info['Through']=$record->until;
+$info['Decision by']=$details['decision_by']??null;
+$info['Decision date']=$details['decision_at']??null;
+$info['Remarks']=$details['decision_note']??null;
+}
 foreach(array_slice($fields,1) as $field)$info[$field]=$details[str_replace(' ','_',strtolower($field))]??null;
-if ($area==='Orders') {
+if ($area==='Orders' || ($area==='Dispatch' && $u->permits('Products'))) {
     foreach ($details['part']??[] as $key=>$value) {
         $info['Part '.str_replace('_',' ',$key)]=$value;
     }
@@ -322,6 +430,21 @@ if(!$team){$info['Notes']=$record->notes;} elseif($record->role==='Employee'){ $
 @else
 <div class="sheet facts">@foreach($info as $key=>$value)<div><small>{{$key}}</small><p>{{$value??'-'}}</p></div>@endforeach</div>
 @endif
+@if(isset($related)&&$related->isNotEmpty())
+<h3>Linked records</h3>
+@foreach($related as $item)
+<a class="outline" href="/?area={{urlencode($item->area)}}&mode=view&id={{$item->id}}">{{$item->area}} / {{$item->ref}} &middot; {{$item->title}} ({{$item->qty}})</a>
+@endforeach
+@if(in_array($area,['Orders','Purchases','Production Plans'],true))
+@php
+$stage=match($area){'Orders'=>'Dispatch','Purchases'=>'Receipts',default=>'Foundry'};
+$done=$related->where('area',$stage)->where('source_id',$record->id)->sum('qty');
+@endphp
+@if($u->permits($stage))
+<p>{{$stage}} quantity &middot; {{$done}} / {{$record->qty}} &nbsp; Balance &middot; {{$record->qty-$done}}</p>
+@endif
+@endif
+@endif
 @if($mode==='delete')
 <p class="notice">{{$team?'This user will lose access.':'This record will be removed from the register. Its reference will remain reserved.'}}</p>
 <form class="actions" method="post" action="{{$target}}">@csrf @method('DELETE')<button class="danger">Confirm delete</button><a href="{{$base}}">Cancel</a></form>
@@ -332,15 +455,35 @@ if(!$team){$info['Notes']=$record->notes;} elseif($record->role==='Employee'){ $
 @endif
 @if(!$team)
 <a class="outline" href="/entry/{{$record->id}}/pdf">Download PDF</a>
+@if($u->role==='Admin')
+@foreach(\App\Services\RegisterWorkbook::FORMS[$area]??[] as $target=>$label)
+<a class="outline" href="{{route('sources.sheet', ['id'=>explode('/',$target)[0],'tab'=>explode('/',$target)[1],'entry'=>$record->id])}}">Excel - {{$label}}</a>
+@endforeach
 @endif
+@foreach(config('paper') as $number=>$format)
+@if($format[0]===$area)
+<a class="outline" target="_blank" href="{{route('login',['area'=>$area,'paper'=>$number,'source'=>$record->id],false)}}">Print {{$number}} - {{$format[1]}}</a>
+@endif
+@endforeach
+@endif
+@unless($team)
+<a href="{{route('documents.pdf',$record->id)}}">Download A4 PDF</a>
+@endunless
 @if($team||$u->canChangeEntry($record,'edit'))
 <a href="{{$link}}&mode=edit">Edit</a>
 @endif
 @if($team ? $record->id!==$u->id : $u->canChangeEntry($record,'delete'))<a class="danger" href="{{$link}}&mode=delete">Delete</a>@endif
 @if(!$team)
+@if($area==='Complaints' && $record->status==='Closed')
+@php
+$capaDecision=json_decode($record->details??'{}',true);
+@endphp
+<p>CAPA closed - {{$capaDecision['decision_by']??''}} {{$capaDecision['decision_at']??''}} {{$capaDecision['decision_note']??''}}</p>
+@endif
 <form method="post" action="/state/{{$record->id}}">@csrf
-@if($record->status==='Pending'&&$record->owner!=$u->id&&in_array($u->role,['Admin','HR']))<button name="action" value="Approved">Approve</button> <button name="action" value="Rejected">Reject</button>
-@elseif($record->status==='Open' && $u->permits($area,'close'))<button name="action" value="Closed">Close entry</button>@endif
+@if($record->status==='Pending'&&$record->owner!=$u->id&&$u->role==='Admin')<label>Decision remarks<input name="decision_note" maxlength="255"></label> <button name="action" value="Approved">Approve</button> <button name="action" value="Rejected">Reject</button>
+@elseif($record->status==='Open' && !\App\Services\DispatchStock::generated($record) && $u->permits($area,'close'))@if($area==='Complaints')<label>CAPA decision remarks<input name="decision_note" maxlength="255"></label>@endif
+<button name="action" value="Closed">{{$area==='Complaints'?'Approve and close CAPA':'Close entry'}}</button>@endif
 </form>@endif</div>
 @if($team) @include('issue',['member'=>$record]) @endif @if(!$team)<h3>History</h3>@foreach($log[$record->id]??[] as $h)<p class="event"><b>{{$h->action}}</b> {{$h->name}} <small>{{$h->created_at}}</small></p>@endforeach @endif
 @endif
